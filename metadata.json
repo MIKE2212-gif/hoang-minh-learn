@@ -1,0 +1,6 @@
+{
+  "name": "Hoàng Minh Learn",
+  "description": "Học tiếng Anh song ngữ qua video YouTube với transcript đồng bộ, tra từ vựng thông minh, flashcard và bài tập ôn tập.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

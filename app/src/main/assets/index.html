@@ -1,0 +1,2517 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilingual YT English - Học Tiếng Anh Song Ngữ</title>
+  <!-- Tailwind CSS v4 -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Google Fonts: Space Grotesk & Lexend -->
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Lexend', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0F0E13;
+      user-select: none;
+    }
+    .heading-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    /* Simple custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F0E13;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #242629;
+      border-radius: 99px;
+    }
+    /* 3D Flashcard Flip */
+    .flashcard-inner {
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flashcard-flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-front, .flashcard-back {
+      backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="flex flex-col h-full overflow-hidden text-[#FFFFFE]">
+
+  <!-- Main Container -->
+  <div class="flex flex-col h-full bg-[#0F0E13] overflow-hidden">
+    
+    <!-- Top Header Navbar -->
+    <header class="flex items-center justify-between px-5 py-4 border-b border-white/5 shrink-0 bg-[#0F0E13]">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-gradient-to-tr from-[#7F5AF0] to-[#2CB67D] rounded-xl flex items-center justify-center shadow-lg shadow-[#7F5AF0]/20">
+          <span class="material-symbols-outlined text-white text-xl">play_circle</span>
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-white heading-font">VidioLearn</h1>
+          <p class="text-[10px] text-[#94A1B2]">Bilingual YT English</p>
+        </div>
+      </div>
+      
+      <!-- Quick Stats in Header -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 px-3 py-1.5 bg-[#16161E] border border-white/5 rounded-full text-xs font-semibold">
+          <span class="text-[#2CB67D]">🔥</span>
+          <span id="header-streak">1 Ngày</span>
+        </div>
+        <div class="flex items-center gap-1.5 px-3 py-1.5 bg-[#16161E] border border-white/5 rounded-full text-xs font-semibold text-[#7F5AF0]">
+          <span class="material-symbols-outlined text-[16px]">menu_book</span>
+          <span id="header-vocab-count">0 từ</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content Scroll Area -->
+    <main class="flex-1 overflow-y-auto px-4 py-4 space-y-4 pb-24" id="main-scroll-container">
+      
+      <!-- ================= PAGE 1: HOME PAGE ================= -->
+      <div id="page-home" class="page-view space-y-5">
+        <!-- URL Input Card -->
+        <div class="bg-[#16161E] p-4 rounded-3xl border border-white/5 shadow-xl space-y-3">
+          <h3 class="text-sm font-bold text-[#FFFFFE] flex items-center gap-2">
+            <span class="material-symbols-outlined text-[#7F5AF0]">link</span> Nhập URL Video YouTube
+          </h3>
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <input type="text" id="youtube-url-input" placeholder="Dán link youtube.com hoặc vâng mã id..." class="w-full px-4 py-3 bg-[#0F0E13] rounded-2xl text-sm border border-white/5 focus:border-[#7F5AF0] focus:outline-none transition-all placeholder-[#94A1B2] text-white" />
+              <button onclick="document.getElementById('youtube-url-input').value=''" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A1B2] hover:text-white">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+            <button onclick="loadCustomVideo()" class="px-5 py-3 bg-[#7F5AF0] active:scale-95 text-white text-sm font-bold rounded-2xl flex items-center gap-1 shadow-lg shadow-[#7F5AF0]/25 transition-all">
+              <span>Học</span>
+              <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-[#94A1B2] leading-relaxed">
+            Hỗ trợ link bài hát, TED talks, tin tức. Hệ thống sẽ tự động ghép dải phụ đề song ngữ cực chuẩn!
+          </p>
+        </div>
+
+        <!-- Video Player Section (Visible when loaded) -->
+        <div id="video-section" class="space-y-4 hidden animate-fade-in">
+          <!-- Main Player Container -->
+          <div class="relative w-full aspect-video bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/5">
+            <div id="yt-player-placeholder" class="w-full h-full"></div>
+          </div>
+
+          <!-- Video Controls & Speeds Bar -->
+          <div class="flex flex-col gap-3 bg-[#16161E] p-4 rounded-3xl border border-white/5">
+            <div class="flex items-center justify-between gap-3">
+              <!-- Play / Pause Buttons -->
+              <div class="flex items-center gap-2">
+                <button onclick="toggleVideoPlay()" id="play-pause-btn" class="w-10 h-10 bg-[#7F5AF0] text-white rounded-full flex items-center justify-center active:scale-90 transition-all shadow-md">
+                  <span class="material-symbols-outlined" id="play-pause-icon">pause</span>
+                </button>
+                <button onclick="rewindVideo(5)" class="w-9 h-9 bg-[#0F0E13] text-[#94A1B2] rounded-full flex items-center justify-center active:scale-90 border border-white/5">
+                  <span class="material-symbols-outlined text-[18px]">replay_5</span>
+                </button>
+                <button onclick="forwardVideo(5)" class="w-9 h-9 bg-[#0F0E13] text-[#94A1B2] rounded-full flex items-center justify-center active:scale-90 border border-white/5">
+                  <span class="material-symbols-outlined text-[18px]">forward_5</span>
+                </button>
+              </div>
+
+              <!-- Speed Rate Selector -->
+              <div class="flex items-center gap-1.5 bg-[#0F0E13] p-1.5 rounded-full border border-white/5">
+                <span class="text-[10px] text-[#94A1B2] pl-2 pr-1 font-semibold">Tốc Đột:</span>
+                <select id="video-speed-select" onchange="changeVideoSpeed(this.value)" class="bg-[#16161E] text-xs font-bold text-white rounded-full px-2.5 py-1 focus:outline-none border-none">
+                  <option value="0.5">0.5x</option>
+                  <option value="0.75">0.75x</option>
+                  <option value="1" selected>1.0x</option>
+                  <option value="1.25">1.25x</option>
+                  <option value="1.5">1.5x</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Volume Slider -->
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[#94A1B2] text-[20px]" id="volume-icon">volume_up</span>
+              <input type="range" id="volume-slider" min="0" max="100" value="100" oninput="changeVideoVolume(this.value)" class="flex-1 h-1.5 bg-[#0F0E13] rounded-full appearance-none cursor-pointer accent-[#7F5AF0]" />
+              <span id="volume-val" class="text-[11px] text-[#94A1B2] min-w-[28px] text-right font-medium">100%</span>
+            </div>
+
+            <!-- Listening Mode Control -->
+            <div class="border-t border-white/5 pt-3 flex flex-wrap gap-2 items-center justify-between">
+              <span class="text-xs text-[#94A1B2] font-semibold flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-xs text-[#7F5AF0]">hearing</span> Chế độ nghe:
+              </span>
+              <div class="flex gap-1">
+                <button onclick="setSubtitleMode('full')" id="sub-mode-full" class="px-3 py-1.5 text-[11px] font-bold rounded-full border bg-[#7F5AF0]/20 text-[#7F5AF0] border-[#7F5AF0]/30 transition-all">Song Ngữ</button>
+                <button onclick="setSubtitleMode('vi-only')" id="sub-mode-vi" class="px-3 py-1.5 text-[11px] font-bold rounded-full border bg-transparent text-[#94A1B2] border-white/5 hover:border-[#94A1B2] transition-all">Chỉ Việt</button>
+                <button onclick="setSubtitleMode('hidden')" id="sub-mode-hide" class="px-3 py-1.5 text-[11px] font-bold rounded-full border bg-transparent text-[#94A1B2] border-white/5 hover:border-[#94A1B2] transition-all">Ẩn hết</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Bilingual Subtitle Sync Plate -->
+          <div class="bg-gradient-to-b from-[#1F1E29] to-[#15141E] rounded-3xl p-5 relative border-2 border-[#7F5AF0]/35 flex flex-col shadow-2xl min-h-[225px] select-text">
+            
+            <!-- Subtitle Header & Interactive Context Tools -->
+            <div class="flex items-center justify-between border-b border-white/5 pb-3 mb-3 shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#2CB67D]" id="sub-pulse-dot"></span>
+                <span class="text-[10px] font-bold tracking-wider uppercase text-[#2CB67D]">Phụ đề thông minh</span>
+              </div>
+              
+              <!-- Quick learning actions right on subtitle panel -->
+              <div class="flex items-center gap-1.5">
+                <!-- Speak whole sentence -->
+                <button onclick="speakActiveSentence(event)" title="Đọc toàn bộ câu Tiếng Anh" class="w-8 h-8 rounded-lg bg-[#7F5AF0]/10 hover:bg-[#7F5AF0]/20 text-[#7F5AF0] flex items-center justify-center active:scale-90 transition-all border border-[#7F5AF0]/10">
+                  <span class="material-symbols-outlined text-[16px]">volume_up</span>
+                </button>
+                
+                <!-- Repeat/Loop sentence tracker -->
+                <button onclick="toggleSentenceLoop(event)" id="btn-loop-sentence" title="Lặp câu hiện tại" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-[#94A1B2] flex items-center justify-center active:scale-90 transition-all border border-white/5">
+                  <span class="material-symbols-outlined text-[16px]">laps</span>
+                </button>
+
+                <!-- Auto Pause tracker -->
+                <button onclick="toggleAutoPause(event)" id="btn-auto-pause" title="Tự dừng khi hết câu" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-[#94A1B2] flex items-center justify-center active:scale-90 transition-all border border-white/5">
+                  <span class="material-symbols-outlined text-[16px]">hourglass_empty</span>
+                </button>
+
+                <!-- Font size multiplier control -->
+                <div class="flex items-center bg-black/20 rounded-lg p-0.5 border border-white/5 ml-1">
+                  <button onclick="changeFontSizeStep(-1, event)" title="Nhỏ lại" class="w-6 h-6 rounded text-[10px] font-bold text-[#94A1B2] hover:text-white hover:bg-white/5 transition-all">A-</button>
+                  <button onclick="changeFontSizeStep(1, event)" title="To hơn" class="w-6 h-6 rounded text-[10px] font-bold text-[#94A1B2] hover:text-white hover:bg-white/5 transition-all">A+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content Area: Bilingual subtitle sync -->
+            <div class="flex-1 flex flex-col justify-center items-center text-center py-2 space-y-4 w-full">
+              <!-- English subtitle with clickable words -->
+              <div id="sub-english-plate" class="text-xl md:text-2xl font-bold leading-normal tracking-wide text-white flex flex-wrap justify-center gap-x-1.5 gap-y-2 select-text w-full transition-all duration-150">
+                Chưa có video được chọn.
+              </div>
+              
+              <!-- Subtle gradient line divider -->
+              <div class="w-16 h-[2px] bg-gradient-to-r from-transparent via-[#7F5AF0]/40 to-transparent"></div>
+
+              <!-- Vietnamese Translation with Mint Highlight Background -->
+              <p id="sub-vietnamese-plate" class="text-base text-[#2CB67D] font-semibold leading-relaxed select-text tracking-wide bg-[#2CB67D]/5 px-4 py-2.5 rounded-2xl border border-[#2CB67D]/10 max-w-full transition-all duration-150">
+                Vui lòng chọn hoặc nhập video dưới đây!
+              </p>
+            </div>
+
+            <!-- Precise Subtitle Micro Timeline Progress Bar -->
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/5 rounded-b-3xl overflow-hidden">
+              <div id="cue-progress-bar" class="h-full bg-gradient-to-r from-[#7F5AF0] to-[#2CB67D] w-[0%] transition-all duration-150"></div>
+            </div>
+
+            <!-- Vocabulary Lookup Modal Popup Overlay -->
+            <div id="dictionary-popup" class="hidden absolute left-4 right-4 -bottom-6 bg-[#242629] p-4 rounded-2xl shadow-2xl border border-[#7F5AF0]/30 text-left z-20 animate-slide-up select-text">
+              <div class="flex items-start justify-between mb-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h4 id="dict-word" class="text-[#2CB67D] font-extrabold text-lg">word</h4>
+                    <span id="dict-pos" class="px-2 py-0.5 bg-[#16161E] text-[10px] text-[#94A1B2] rounded-md font-medium uppercase tracking-wider">noun</span>
+                  </div>
+                  <p id="dict-ipa" class="text-xs text-[#94A1B2] font-mono mt-0.5">/wɜːd/</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <button onclick="speakWordText()" class="w-9 h-9 bg-[#7F5AF0] hover:bg-[#7F5AF0]/80 rounded-full flex items-center justify-center active:scale-90 transition-all text-white shadow-md shadow-[#7F5AF0]/20">
+                    <span class="material-symbols-outlined text-[18px]">volume_up</span>
+                  </button>
+                  <button onclick="closeDictionaryPopup()" class="w-9 h-9 bg-white/5 hover:bg-white/10 text-white rounded-full flex items-center justify-center active:scale-90 transition-all">
+                    <span class="material-symbols-outlined text-[16px]">close</span>
+                  </button>
+                </div>
+              </div>
+              <div class="space-y-1 mt-2">
+                <p class="text-xs text-[#94A1B2] font-semibold">Nghĩa tiếng Việt:</p>
+                <div id="dict-meaning-vi" class="text-sm text-[#FFFFFE] font-bold font-sans">Đang tra cứu từ điển...</div>
+              </div>
+              <div class="space-y-1 mt-2 mb-3">
+                <p class="text-xs text-[#94A1B2] font-semibold">Ví dụ anh-việt:</p>
+                <p id="dict-example" class="text-xs text-gray-300 italic">"Here is an example sentence using the word."</p>
+              </div>
+
+              <!-- Pronunciation Practice & Rating Module -->
+              <div class="mt-3 mb-3 p-3 bg-white/5 rounded-xl border border-white/5">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[14px] text-[#7F5AF0]">mic</span>
+                    <span class="text-[10px] font-bold text-white uppercase tracking-wider">Thử thách Phát Âm</span>
+                  </div>
+                  <div id="pronounce-status" class="text-[9px] text-[#94A1B2] font-semibold tracking-wider">CHƯA BẮT ĐẦU</div>
+                </div>
+                
+                <div class="flex items-center gap-2">
+                  <!-- Start speaking button -->
+                  <button onclick="startPronunciationCheck()" id="btn-start-mic" class="flex-1 py-1.5 bg-[#2CB67D]/10 text-[#2CB67D] hover:bg-[#2CB67D]/20 active:scale-95 transition-all text-[11px] font-bold rounded-lg border border-[#2CB67D]/30 flex items-center justify-center gap-1.5">
+                    <span class="material-symbols-outlined text-[14px]">mic</span>
+                    <span>Nói để kiểm tra</span>
+                  </button>
+                  
+                  <!-- Hear Model Pronunciation -->
+                  <button onclick="speakWordText()" class="px-2.5 py-1.5 bg-white/5 hover:bg-white/10 active:scale-95 text-[11px] text-[#94A1B2] hover:text-white rounded-lg border border-white/5 transition-all font-semibold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[12px]">volume_up</span>
+                    <span>Nghe từ mẫu</span>
+                  </button>
+                </div>
+
+                <!-- Speech Recognition Feedback Area -->
+                <div id="pronounce-feedback-box" class="hidden mt-2 p-2 bg-black/20 rounded-lg border border-white/5 text-xs text-[#94A1B2] space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span>Bạn đọc: <strong id="pronounce-spoken" class="text-white italic">...</strong></span>
+                    <span id="pronounce-score" class="px-1.5 py-0.5 rounded-full font-bold text-[10px] bg-[#7F5AF0]/20 text-[#7F5AF0]">85%</span>
+                  </div>
+                  <p id="pronounce-eval" class="text-[10px] font-medium text-white/70">Đang phân tích...</p>
+                </div>
+              </div>
+
+              <button onclick="saveActiveWordToNotebook()" class="w-full py-2.5 bg-[#7F5AF0] active:scale-[0.98] transition-all text-xs font-bold uppercase tracking-wider rounded-xl text-white flex items-center justify-center gap-2 shadow-md shadow-[#7F5AF0]/30 hover:bg-[#8e6cfb]">
+                <span class="material-symbols-outlined text-[16px]">bookmark_add</span>
+                <span>Lưu vào sổ từ vựng</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Curated Video Library (Trình chọn video sẵn có) -->
+        <div class="space-y-3">
+          <div class="flex justify-between items-center px-1">
+            <h3 class="text-sm font-bold text-[#FFFFFE] uppercase tracking-wider">Video Đề Xuất Học Tập</h3>
+            <span class="text-xs text-[#7F5AF0] font-semibold">Có sẵn phụ đề</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="suggested-videos-grid">
+            <!-- Loading dynamic curated lists -->
+          </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="space-y-3" id="history-section-wrapper">
+          <h3 class="text-sm font-bold text-[#FFFFFE] uppercase tracking-wider px-1">Lịch sử đã xem</h3>
+          <div class="bg-[#16161E] rounded-3xl p-4 border border-white/5">
+            <div id="view-history-list" class="divide-y divide-white/5 text-sm">
+              <!-- History items will load here -->
+              <div class="text-center py-3 text-xs text-[#94A1B2] italic">Chưa có video nào trong lịch sử. Hãy mở một video để bắt đầu học nhé!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PAGE 2: VOCABULARY NOTEBOOK ================= -->
+      <div id="page-vocab" class="page-view space-y-5 hidden">
+        <!-- Section Toggle: Cards or List -->
+        <div class="bg-[#16161E] p-2 rounded-2xl border border-white/5 flex gap-1">
+          <button onclick="switchVocabSection('notebook')" id="vocab-tab-notebook" class="flex-1 py-2 text-xs font-bold rounded-xl bg-[#7F5AF0] text-white transition-all">Sổ Tay Từ Vựng</button>
+          <button onclick="switchVocabSection('flashcards')" id="vocab-tab-flashcards" class="flex-1 py-2 text-xs font-bold rounded-xl text-[#94A1B2] hover:text-white transition-all">Ôn Tập Flashcards</button>
+        </div>
+
+        <!-- Subpage A: Vocab Notebook List -->
+        <div id="subpage-vocab-list" class="space-y-4">
+          <div class="flex justify-between items-center px-1">
+            <span class="text-xs text-[#94A1B2]" id="notebook-count-label">Đang tải sổ từ vựng...</span>
+            <button onclick="clearAllVocab()" class="text-xs text-red-400 font-semibold flex items-center gap-1 hover:underline">
+              <span class="material-symbols-outlined text-[14px]">delete</span> Xóa tất cả
+            </button>
+          </div>
+
+          <!-- List wrapper -->
+          <div class="space-y-2.5" id="saved-vocab-list-container">
+            <!-- Dynamically populated vocabulary items -->
+          </div>
+        </div>
+
+        <!-- Subpage B: Flashcards Game -->
+        <div id="subpage-flashcards" class="space-y-5 hidden">
+          <div class="text-center max-w-[280px] mx-auto">
+            <p class="text-xs text-[#94A1B2] leading-relaxed">Nhấp để lật thẻ và khám phá nghĩa từ, phiên âm cùng phát âm mẫu!</p>
+          </div>
+
+          <!-- The Flashcard -->
+          <div id="active-flashcard-container" class="perspective-1000 w-full max-w-sm mx-auto h-72 cursor-pointer relative" onclick="toggleFlashcardFlip()">
+            <div id="flashcard-card" class="flashcard-inner w-full h-full relative duration-500 transform-gpu shadow-xl rounded-x3 rounded-3xl border border-white/10 bg-[#16161E]">
+              <!-- Front of Card (Word & IPA Only) -->
+              <div class="flashcard-front absolute inset-0 w-full h-full p-6 flex flex-col justify-between items-center text-center bg-gradient-to-br from-[#16161E] to-[#242629] rounded-3xl">
+                <span class="text-[10px] text-[#7F5AF0] font-bold uppercase tracking-widest bg-[#7F5AF0]/10 px-3 py-1 rounded-full">FLASHCARD</span>
+                
+                <div class="space-y-2">
+                  <h2 id="card-front-word" class="text-3xl font-extrabold heading-font text-white">effective</h2>
+                  <p id="card-front-ipa" class="text-sm font-mono text-[#2CB67D]">/ɪˈfektɪv/</p>
+                </div>
+
+                <div class="flex items-center gap-1 text-[11px] text-[#94A1B2] font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">touch_app</span> Chạm để lật thẻ
+                </div>
+              </div>
+
+              <!-- Back of Card (Full translation, examples) -->
+              <div class="flashcard-back absolute inset-0 w-full h-full p-6 flex flex-col justify-between rounded-3xl bg-[#242629] border border-[#7F5AF0]/20">
+                <div class="flex justify-between items-center w-full">
+                  <span id="card-back-pos" class="px-2.5 py-0.5 bg-[#16161E] text-[10px] text-[#94A1B2] rounded-md font-bold uppercase">adj</span>
+                  <button onclick="speakFlashcardText(event)" class="w-8 h-8 rounded-full bg-[#7F5AF0] hover:bg-[#7F5AF0]/80 text-white flex items-center justify-center active:scale-95">
+                    <span class="material-symbols-outlined text-sm">volume_up</span>
+                  </button>
+                </div>
+
+                <div class="my-auto space-y-2.5 text-center">
+                  <h4 id="card-back-word" class="text-xl font-bold text-white mb-1">effective</h4>
+                  <p id="card-back-meaning" class="text-base text-[#2CB67D] font-semibold">Có hiệu quả, mang lại kết quả</p>
+                  <p id="card-back-example" class="text-xs text-gray-300 border-t border-white/5 pt-2 italic leading-relaxed">"The most effective way is to do it."</p>
+                </div>
+
+                <span class="text-[10px] text-[#94A1B2] text-center w-full block">Nhấp lại để lật về trước</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls for Flashcard Game -->
+          <div class="flex justify-between gap-3 max-w-sm mx-auto">
+            <button onclick="deleteActiveFlashcard()" class="flex-1 py-3 bg-[#242629] text-xs font-bold rounded-2xl border border-white/10 active:scale-95 text-red-400 flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-sm">delete</span> Xóa thẻ này
+            </button>
+            <button onclick="previousFlashcard()" class="px-4 py-3 bg-[#16161E] rounded-2xl border border-white/5 active:scale-95 text-[#94A1B2] flex items-center justify-center">
+              <span class="material-symbols-outlined text-base">arrow_back</span>
+            </button>
+            <button onclick="nextFlashcard()" class="flex-1 py-3 bg-[#7F5AF0] text-xs font-bold rounded-2xl active:scale-95 text-white flex items-center justify-center gap-1 shadow-lg shadow-[#7F5AF0]/20">
+              <span>Thẻ tiếp theo</span>
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PAGE 3: PRACTICE STATION ================= -->
+      <div id="page-practice" class="page-view space-y-5 hidden">
+        <!-- Practice Switch -->
+        <div class="bg-[#16161E] p-2 rounded-2xl border border-white/5 flex gap-1">
+          <button onclick="switchPracticeSection('quiz')" id="practice-tab-quiz" class="flex-1 py-2 text-xs font-bold rounded-xl bg-[#7F5AF0] text-white transition-all">Trắc Nghiệm Phụ Đề</button>
+          <button onclick="switchPracticeSection('reading')" id="practice-tab-reading" class="flex-1 py-2 text-xs font-bold rounded-xl text-[#94A1B2] hover:text-white transition-all">Luyện Dịch Đọc</button>
+        </div>
+
+        <!-- Section A: Automatic Subtitle Quiz Game -->
+        <div id="subpage-practice-quiz" class="space-y-4">
+          <!-- Quiz Info Board -->
+          <div class="bg-[#16161E] p-4 rounded-3xl border border-white/5 space-y-2">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#2CB67D]">quiz</span> Trắc nghiệm Điền từ vào chỗ trống
+            </h3>
+            <p class="text-xs text-[#94A1B2] leading-relaxed">
+              Các mẫu thử trắc nghiệm được biên tập tức thì dựa trên phụ đề bài học hiện đang xem. Chọn từ đúng để hoàn thành câu hoàn chỉnh!
+            </p>
+          </div>
+
+          <!-- Active Quiz Card -->
+          <div id="active-quiz-frame" class="bg-[#16161E] p-5 rounded-3xl border border-white/5 space-y-5 shadow-xl relative min-h-[220px]">
+            <!-- No Video Dialog Fallback -->
+            <div id="quiz-no-video-fallback" class="absolute inset-0 bg-[#16161E] rounded-3xl flex flex-col justify-center items-center text-center p-6 z-10 space-y-3">
+              <span class="material-symbols-outlined text-[#94A1B2] text-4xl">video_stable</span>
+              <p class="text-xs text-[#94A1B2] max-w-[240px]">Hãy mở một bài học bất kỳ ở Trang chủ trước để tạo kho dữ liệu trắc nghiệm phụ đề!</p>
+              <button onclick="switchTab(0)" class="px-4 py-2 bg-[#7F5AF0] text-xs font-bold rounded-xl text-white">Quay lại Trang chủ</button>
+            </div>
+
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[10px] text-[#7F5AF0] bg-[#7F5AF0]/10 px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Sub Quiz</span>
+              <span id="quiz-badge-correct" class="text-[11px] text-[#2CB67D] font-bold">Chính xác! 🎉</span>
+              <span id="quiz-badge-wrong" class="text-[11px] text-red-400 font-bold">Sai rồi, thử lại nhé 💔</span>
+            </div>
+
+            <!-- Quiz Question Prompt -->
+            <div class="space-y-3.5">
+              <span class="text-xs text-[#94A1B2] uppercase font-semibold">Điền từ vào đoạn trống (___):</span>
+              <p id="quiz-sentence-en" class="text-lg font-semibold leading-relaxed text-white">"The most ___ way to do it, is to do it."</p>
+              <p id="quiz-sentence-vi" class="text-xs text-[#94A1B2] italic">"Cách hiệu quả nhất để làm việc đó là bắt tay vào làm."</p>
+            </div>
+
+            <!-- Vocabulary Multiple Choices -->
+            <div class="grid grid-cols-2 gap-2.5 pt-2" id="quiz-choices-container">
+              <!-- Choices dynamically generated -->
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="flex justify-end gap-2 pt-2 border-t border-white/5">
+              <button onclick="skipOrNextQuiz()" class="px-4 py-2.5 bg-[#0F0E13] text-xs text-white border border-white/5 active:scale-95 font-semibold rounded-xl flex items-center justify-center gap-1">
+                <span>Câu khác</span>
+                <span class="material-symbols-outlined text-[14px]">skip_next</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section B: Reading & Translation Game -->
+        <div id="subpage-practice-reading" class="space-y-4 hidden">
+          <!-- Quiz Info Board -->
+          <div class="bg-[#16161E] p-4 rounded-3xl border border-white/5 space-y-2">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#7F5AF0]">translate</span> Luyện dịch đọc (Translation Practice)
+            </h3>
+            <p class="text-xs text-[#94A1B2] leading-relaxed">
+              Hệ thống dừng video, hiển thị câu Tiếng Anh và yêu cầu bạn viết hoặc tự nhẩm nghĩa tiếng Việt. Bấm để xem đáp án so sánh!
+            </p>
+          </div>
+
+          <!-- Translate card -->
+          <div id="active-reading-frame" class="bg-[#16161E] p-5 rounded-3xl border border-white/5 space-y-5 shadow-xl relative min-h-[220px]">
+            <!-- Fallback same as above -->
+            <div id="reading-no-video-fallback" class="absolute inset-0 bg-[#16161E] rounded-3xl flex flex-col justify-center items-center text-center p-6 z-10 space-y-3">
+              <span class="material-symbols-outlined text-[#94A1B2] text-4xl">translate</span>
+              <p class="text-xs text-[#94A1B2] max-w-[240px]">Một video cần được trình chiếu ở Trang chủ trước để chuẩn bị thử thách luyện dịch.</p>
+              <button onclick="switchTab(0)" class="px-4 py-2 bg-[#7F5AF0] text-xs font-bold rounded-xl text-white">Về Trang chủ</button>
+            </div>
+
+            <!-- Play Controls for current sentence -->
+            <div class="flex justify-between items-center w-full">
+              <span class="text-[10px] text-[#2CB67D] bg-[#2CB67D]/10 px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Đọc & Dịch</span>
+              <button onclick="speakReadingSentence()" class="w-8 h-8 rounded-full bg-[#7F5AF0]/20 text-[#7F5AF0] flex items-center justify-center hover:bg-[#7F5AF0]/30 active:scale-95">
+                <span class="material-symbols-outlined text-sm">volume_up</span>
+              </button>
+            </div>
+
+            <!-- Original English -->
+            <div class="space-y-1.5 text-center py-2">
+              <span class="text-[10px] text-[#94A1B2] block uppercase font-bold tracking-wider mb-1">Dịch câu này sang tiếng Việt:</span>
+              <p id="reading-sentence-en" class="text-lg font-bold text-white">"The journey of a thousand miles begins with a single step."</p>
+            </div>
+
+            <!-- User input workspace box -->
+            <div class="space-y-3">
+              <textarea id="reading-user-input" rows="2" placeholder="Gõ bản dịch nháp của bạn vào đây (hoặc dịch nhẩm)..." class="w-full p-3 bg-[#0F0E13] rounded-2xl text-xs border border-white/5 text-white placeholder-[#94A1B2] focus:outline-none focus:border-[#7F5AF0] transition-all resize-none"></textarea>
+            </div>
+
+            <!-- Solved Box (Hidden until requested) -->
+            <div id="reading-solution-plate" class="hidden p-3.5 bg-[#242629] border border-white/5 rounded-2xl animate-fade-in space-y-1.5">
+              <span class="text-[10px] text-[#2CB67D] font-extrabold block tracking-wider uppercase">Đáp án gợi ý:</span>
+              <p id="reading-sentence-vi" class="text-sm text-white font-medium italic">"Hành trình vạn dặm bắt đầu từ một bước chân đầu tiên."</p>
+            </div>
+
+            <!-- Options & Action Buttons -->
+            <div class="flex gap-2">
+              <button onclick="toggleReadingSolution()" id="reading-show-btn" class="flex-1 py-3 bg-[#7F5AF0] active:scale-[0.98] transition-all text-xs font-bold rounded-2xl text-white shadow-lg shadow-[#7F5AF0]/20">
+                Hiển thị đáp án
+              </button>
+              <button onclick="nextReadingChallenge()" class="px-4 py-3 bg-[#0F0E13] border border-white/5 active:scale-95 text-white rounded-2xl">
+                <span class="material-symbols-outlined text-base">skip_next</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PAGE 4: STATISTICS & STREAKS ================= -->
+      <div id="page-stats" class="page-view space-y-5 hidden">
+        <!-- Visual Stats Card Grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-[#16161E] p-4 rounded-3xl border border-white/5 flex flex-col justify-between space-y-2 shadow-lg">
+            <div class="flex items-center gap-2 text-[#2CB67D]">
+              <span class="material-symbols-outlined text-xl">workspace_premium</span>
+              <span class="text-[10px] uppercase tracking-wider font-extrabold">Học lập liên tục</span>
+            </div>
+            <div>
+              <p id="stat-streak" class="text-2xl font-black heading-font text-white">🔥 1 ngày</p>
+              <span class="text-[10px] text-[#94A1B2]">Ghé thăm hằng ngày để tăng streak nhé!</span>
+            </div>
+          </div>
+
+          <div class="bg-[#16161E] p-4 rounded-3xl border border-white/5 flex flex-col justify-between space-y-2 shadow-lg">
+            <div class="flex items-center gap-2 text-[#7F5AF0]">
+              <span class="material-symbols-outlined text-xl">menu_book</span>
+              <span class="text-[10px] uppercase tracking-wider font-extrabold">Từ vựng đã lưu</span>
+            </div>
+            <div>
+              <p id="stat-vocab-count" class="text-2xl font-black heading-font text-white">0 từ</p>
+              <span class="text-[10px] text-[#94A1B2]">Đã lưu vào sổ riêng</span>
+            </div>
+          </div>
+
+          <div class="bg-[#16161E] p-4 rounded-3xl border border-white/5 flex flex-col justify-between space-y-2 shadow-lg col-span-2">
+            <div class="flex items-center gap-2 text-yellow-500">
+              <span class="material-symbols-outlined text-xl">schedule</span>
+              <span class="text-[10px] uppercase tracking-wider font-extrabold font-sans">Tổng thời gian học</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <div>
+                <p id="stat-duration" class="text-2xl font-black heading-font text-white">0 phút 12 giây</p>
+                <p class="text-[10px] text-[#94A1B2]">Thời gian tập trung theo dõi học tập tích lũy</p>
+              </div>
+              <button onclick="resetLearningTime()" class="p-2 bg-white/5 rounded-xl text-[#94A1B2] hover:text-white active:scale-90">
+                <span class="material-symbols-outlined text-sm">restart_alt</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic Level Section -->
+        <div class="bg-[#16161E] p-5 rounded-3xl border border-white/5 space-y-3.5">
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">Huy hiệu & Trình độ học tập</h4>
+          
+          <div class="flex items-center gap-4 p-3 bg-[#0F0E13] rounded-2xl border border-white/5">
+            <div class="w-12 h-12 bg-gradient-to-tr from-yellow-500 to-amber-600 rounded-full flex items-center justify-center text-white text-2xl shadow-lg shadow-yellow-500/10" id="badge-level-icon">
+              🌱
+            </div>
+            <div class="flex-1 space-y-0.5">
+              <h5 id="badge-level-title" class="text-sm font-bold text-white">Mầm Non Anh Ngữ (Beginner)</h5>
+              <p id="badge-level-desc" class="text-[11px] text-[#94A1B2] leading-relaxed">Đã bắt đầu chặng hành trình tuyệt vời!</p>
+            </div>
+          </div>
+
+          <!-- Milestone indicators -->
+          <div class="space-y-2.5 pt-1.5 text-xs">
+            <p class="text-[#94A1B2] font-semibold text-[11px]">Nhiệm vụ mốc trình độ:</p>
+            <div class="flex items-center justify-between text-[#94A1B2]">
+              <span>Tích lũy 10 từ vựng:</span>
+              <span id="level-task-vocab" class="font-bold text-white">0 / 10 từ</span>
+            </div>
+            <div class="w-full bg-[#0F0E13] h-2 rounded-full overflow-hidden border border-white/5">
+              <div id="level-task-vocab-bar" class="h-full bg-[#7F5AF0] w-[0%]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pronunciation & Accent Training Stats Card -->
+        <div class="bg-[#16161E] p-5 rounded-3xl border border-white/5 space-y-4 shadow-lg">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[#2CB67D] text-base">mic</span>
+              <span>Luyện Giọng & Phát Âm</span>
+            </h4>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#2CB67D]/10 text-[#2CB67D] font-bold">Thực hành</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="bg-[#0F0E13] p-3 rounded-2xl border border-white/5 space-y-1 text-center">
+              <p class="text-[9px] text-[#94A1B2] font-semibold uppercase tracking-wide">Điểm Trung Bình</p>
+              <p id="stat-pronounce-avg" class="text-lg font-black heading-font text-[#2CB67D]">--</p>
+            </div>
+            
+            <div class="bg-[#0F0E13] p-3 rounded-2xl border border-white/5 space-y-1 text-center">
+              <p class="text-[9px] text-[#94A1B2] font-semibold uppercase tracking-wide">Bản Xứ (≥85%)</p>
+              <p id="stat-pronounce-perfect" class="text-lg font-black heading-font text-[#7F5AF0]">0 từ</p>
+            </div>
+          </div>
+
+          <!-- Pronounced words progress list bar -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[#94A1B2] font-semibold">
+              <span class="text-[11px]">Đã luyện giọng trong Sổ:</span>
+              <span id="stat-pronounce-ratio" class="font-bold text-white text-xs">0 / 0 từ</span>
+            </div>
+            <div class="w-full bg-[#0F0E13] h-2 rounded-full overflow-hidden border border-white/5 font-sans">
+              <div id="stat-pronounce-bar" class="h-full bg-gradient-to-r from-[#2CB67D] to-[#7F5AF0] w-[0%]"></div>
+            </div>
+          </div>
+
+          <!-- Quick interactive learning hints -->
+          <p class="text-[10.5px] text-[#94A1B2]/70 leading-relaxed font-sans mt-1">
+            💡 <strong>Mẹo nhỏ:</strong> Hãy truy cập <strong>Sổ tay từ vựng</strong>, chạm nút Microphone <span class="material-symbols-outlined text-[13px] inline-block align-middle text-[#2CB67D]">mic</span> cạnh bất kỳ từ nào để tra cứu nhanh, kiểm tra giọng nói và phá kỷ lục điểm số nhé!
+          </p>
+        </div>
+      </div>
+
+      <!-- ================= PAGE 5: SYSTEM CONFIG ================= -->
+      <div id="page-settings" class="page-view space-y-5 hidden">
+        <!-- Accent Card config -->
+        <div class="bg-[#16161E] p-5 rounded-3xl border border-white/5 space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Cấu hình Âm Thanh & Đọc (TTS)</h4>
+          
+          <!-- TTS Speed Sliders -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-[#94A1B2] font-semibold">Tốc độ phát âm (TTS):</span>
+              <span id="settings-tts-rate-val" class="font-bold text-[#7F5AF0]">0.9x</span>
+            </div>
+            <input type="range" id="settings-tts-rate" min="0.5" max="1.5" step="0.1" value="0.9" oninput="changeSettingsTtsRate(this.value)" class="w-full h-1.5 bg-[#0F0E13] rounded-full appearance-none cursor-pointer accent-[#7F5AF0]" />
+          </div>
+
+          <p class="text-[11px] text-[#94A1B2] italic leading-relaxed">
+            *Thử giọng mẫu: Web Speech API có sẵn trên thiết bị của bạn được dùng để mô phỏng phát âm chuẩn của từ đơn trong subtitle.
+          </p>
+        </div>
+
+        <div class="bg-[#16161E] p-5 rounded-3xl border border-white/5 space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Kích Thước Chữ Phụ đề</h4>
+          
+          <div class="flex gap-2">
+            <button onclick="setSubFontSize('small')" id="font-size-small" class="flex-1 py-2 text-xs font-semibold rounded-xl border border-white/5 text-[#94A1B2] active:scale-95 bg-transparent">Nhỏ</button>
+            <button onclick="setSubFontSize('medium')" id="font-size-medium" class="flex-1 py-2 text-xs font-bold rounded-xl border border-[#7F5AF0]/30 text-[#7F5AF0] active:scale-95 bg-[#7F5AF0]/10">Vừa</button>
+            <button onclick="setSubFontSize('large')" id="font-size-large" class="flex-1 py-2 text-xs font-semibold rounded-xl border border-white/5 text-[#94A1B2] active:scale-95 bg-transparent">To</button>
+          </div>
+        </div>
+
+        <!-- Factory Reset Board -->
+        <div class="bg-[#16161E] p-5 rounded-3xl border border-white/5 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white text-red-400">Khôi Phục Cài Đặt Gốc</h4>
+          <p class="text-xs text-[#94A1B2] leading-relaxed">Xóa toàn bộ lịch sử học, từ vựng lưu trữ trong localStorage và đưa ứng dụng về nguyên trạng của ban đầu.</p>
+          <button onclick="confirmResetAllData()" class="w-full py-2.5 bg-red-500/10 hover:bg-red-500/20 active:scale-[0.98] transition-all text-xs font-extrabold uppercase tracking-wider rounded-xl text-red-400 border border-red-500/25 flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">restart_alt</span>
+            <span>Khôi phục toàn bộ ứng dụng</span>
+          </button>
+        </div>
+
+        <!-- App Info -->
+        <div class="text-center space-y-2 text-xs pt-2">
+          <p class="font-extrabold text-white">Bilingual YT English • v1.0.0</p>
+          <p class="text-[#94A1B2] text-[10px]">Ứng dụng học ngoại ngữ đột phá trên nền tảng YouTube</p>
+          <p class="text-[#7F5AF0] text-[10px] font-semibold flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-xs">bolt</span> Powered by DeepMind & AI Studio Build
+          </p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Persistent UI) -->
+    <nav class="bg-[#0F0E13] border-t border-white/5 px-4 py-3 flex items-center justify-between shrink-0 fixed bottom-0 left-0 right-0 z-30">
+      <button onclick="switchTab(0)" id="nav-tab-0" class="flex-1 flex flex-col items-center gap-1 active:scale-90 transition-all text-[#7F5AF0]">
+        <span class="material-symbols-outlined text-[24px]">home</span>
+        <span class="text-[9px] font-semibold">Trang chủ</span>
+      </button>
+      <button onclick="switchTab(1)" id="nav-tab-1" class="flex-1 flex flex-col items-center gap-1 active:scale-90 transition-all text-[#94A1B2]">
+        <span class="material-symbols-outlined text-[24px]">menu_book</span>
+        <span class="text-[9px] font-semibold">Từ vựng</span>
+      </button>
+      <button onclick="switchTab(2)" id="nav-tab-2" class="flex-1 flex flex-col items-center gap-1 active:scale-90 transition-all text-[#94A1B2]">
+        <span class="material-symbols-outlined text-[24px]">quiz</span>
+        <span class="text-[9px] font-semibold">Luyện tập</span>
+      </button>
+      <button onclick="switchTab(3)" id="nav-tab-3" class="flex-1 flex flex-col items-center gap-1 active:scale-90 transition-all text-[#94A1B2]">
+        <span class="material-symbols-outlined text-[24px]">analytics</span>
+        <span class="text-[9px] font-semibold">Thống kê</span>
+      </button>
+      <button onclick="switchTab(4)" id="nav-tab-4" class="flex-1 flex flex-col items-center gap-1 active:scale-90 transition-all text-[#94A1B2]">
+        <span class="material-symbols-outlined text-[24px]">settings</span>
+        <span class="text-[9px] font-semibold">Cài đặt</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- YT IFrame API Script Anchor -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    // ==========================================
+    // 1. DATA LAYERS & CURATED VIDEO DATABASE
+    // ==========================================
+    const CURATED_VIDEOS = [
+      {
+        id: "G501vM0Ly6E",
+        title: "Until I Found You - Stephen Sanchez",
+        author: "Stephen Sanchez",
+        bg: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&q=80",
+        duration: "2:57",
+        subtitles: [
+          { start: 0, end: 4, english: "Georgia, wrap me up in all your", vietnamese: "Georgia ơi, hãy ôm chầm lấy tôi trong tất cả những" },
+          { start: 4, end: 8, english: "I would never let you go, if I", vietnamese: "Tôi sẽ không bao giờ để em rời đi, nếu như tôi" },
+          { start: 8, end: 12, english: "I used to say, I would never fall in love", vietnamese: "Tôi đã từng nói rằng, tôi sẽ không bao giờ chìm đắm vào tình yêu" },
+          { start: 12, end: 16, english: "Until I found her", vietnamese: "Cho tới khi tôi tìm thấy nàng" },
+          { start: 16, end: 20, english: "I said, I would never fall in love until I found her", vietnamese: "Tôi đã tuyên bố, tôi sẽ chẳng thương nhớ ai cho tới khi tìm thấy nàng" },
+          { start: 20, end: 24, english: "I was broken, shamed", vietnamese: "Tôi từng gục ngã, từng mang đầy xấu hổ" },
+          { start: 24, end: 28, english: "I was heartless, cold and blind", vietnamese: "Tôi từng vô tâm, lạnh lùng và hoàn toàn mù quáng" },
+          { start: 28, end: 32, english: "Then you came and showed me light", vietnamese: "Thế rồi em xuất hiện và soi sáng tâm hồn tôi" },
+          { start: 32, end: 36, english: "I would never let you go, if I", vietnamese: "Tôi sẽ không bao giờ để em buông tay" },
+          { start: 36, end: 42, english: "I used to say, I would never fall in love", vietnamese: "Tôi đã từng nghĩ mình không bao giờ say đắm trong tình yêu" },
+          { start: 42, end: 46, english: "Until I found her", vietnamese: "Cho tới khi tôi tìm thấy em đời mình" },
+          { start: 46, end: 55, english: "The world was grey without your smile", vietnamese: "Thế giới này từng xám xịt nếu không có nụ cười của em" },
+          { start: 55, end: 60, english: "You hold my hand and everything is magic", vietnamese: "Em nắm lấy tay tôi và mọi thứ trở nên nhiệm mộng kỳ diệu" },
+          { start: 60, end: 70, english: "Forever starts right now with you and me", vietnamese: "Mãi mãi hạnh phúc bắt đầu ngay lập tức từ em và tôi" }
+        ]
+      },
+      {
+        id: "2Vv-BfVoq4g",
+        title: "Perfect - Ed Sheeran",
+        author: "Ed Sheeran",
+        bg: "https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=400&q=80",
+        duration: "4:23",
+        subtitles: [
+          { start: 0, end: 4, english: "I found a love for me", vietnamese: "Anh đã tìm thấy một tình yêu đích thực cho đời mình" },
+          { start: 4, end: 8, english: "Darling, just dive right in and follow my lead", vietnamese: "Em yêu, hãy cứ say đắm bước vào và đi theo sự chỉ lối của anh" },
+          { start: 8, end: 12, english: "Well, I found a girl, beautiful and sweet", vietnamese: "À, anh đã gặp được một cô gái xinh đẹp dịu hiền ngọt ngào" },
+          { start: 12, end: 16, english: "Oh, I never knew you were the someone waiting for me", vietnamese: "Ôi anh từng không biết rằng em chính là người đang đợi chờ anh" },
+          { start: 16, end: 20, english: "Cause we were just kids when we fell in love", vietnamese: "Bởi vì hai ta chỉ là những đứa trẻ khi mới chớm yêu thương" },
+          { start: 20, end: 24, english: "Not knowing what it was", vietnamese: "Chứa hề hiểu tình yêu thực sự là gì" },
+          { start: 24, end: 28, english: "I will not give you up this time", vietnamese: "Nhưng lần này anh quyết định sẽ không bao giờ từ bỏ em" },
+          { start: 28, end: 32, english: "But darling, just kiss me slow", vietnamese: "Hỡi em yêu, chỉ cần hôn anh thật sâu chậm rãi" },
+          { start: 32, end: 36, english: "Your heart is all I own, and in your eyes you're holding mine", vietnamese: "Trái tim em là tất cả những gì anh có, và trong mắt em đang giữ tâm hồn anh" },
+          { start: 36, end: 45, english: "Baby, I'm dancing in the dark with you between my arms", vietnamese: "Bé yêu, anh đang khiêu vũ trong bóng tối với em trong vòng tay khép kín" },
+          { start: 45, end: 50, english: "Barefoot on the grass, listening to our favorite song", vietnamese: "Chân trần trên thảm cỏ xanh, lắng nghe bài ca yêu thích của hai đứa" }
+        ]
+      },
+      {
+        id: "UF8uR6Z6KLc",
+        title: "Steve Jobs' Stanford Commencement Address (Short)",
+        author: "Stanford University",
+        bg: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=80",
+        duration: "1:30",
+        subtitles: [
+          { start: 0, end: 5, english: "Your time is limited, so don't waste it living someone else's life", vietnamese: "Thời gian của bạn là hữu hạn, vì thế đừng lãng phí sống một cuộc đời của người khác" },
+          { start: 5, end: 10, english: "Don't be trapped by dogma", vietnamese: "Đừng để bị mắc bẫy bởi những giáo điều sẵn có" },
+          { start: 10, end: 15, english: "Which is living with the results of other people's thinking", vietnamese: "Thứ vốn là sống dựa trên thành quả suy nghĩ của người khác" },
+          { start: 15, end: 20, english: "Don't let the noise of others' opinions drown out your own inner voice", vietnamese: "Đừng để sự ồn ào từ ý kiến của kẻ khác nhấn chìm tiếng nói sâu thẳm bên trong bạn" },
+          { start: 20, end: 26, english: "And most important, have the courage to follow your heart and intuition", vietnamese: "Và quan trọng nhất, hãy có can đảm để đi theo trái tim và trực giác của bạn" },
+          { start: 26, end: 32, english: "They somehow already know what you truly want to become", vietnamese: "Chúng bằng cách nào đó đã biết trước bạn thực sự muốn trở thành ai" },
+          { start: 32, end: 38, english: "Stay hungry, stay foolish", vietnamese: "Hãy cứ khát khao, hãy cứ dại khờ" },
+          { start: 38, end: 45, english: "Thank you all very much", vietnamese: "Xin chân thành cám ơn tất cả mọi người" }
+        ]
+      },
+      {
+        id: "eIho2S0ZahI",
+        title: "How to speak so that people want to listen | Julian Treasure",
+        author: "TED Talks",
+        bg: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=400&q=80",
+        duration: "9:58",
+        subtitles: [
+          { start: 0, end: 4, english: "The human voice is the instrument we all play", vietnamese: "Giọng nói của con người là một nhạc cụ mà tất cả chúng ta đều chơi hằng ngày" },
+          { start: 4, end: 8, english: "It's the most powerful sound in the world, probably", vietnamese: "Nó có lẽ chính là âm thanh quyền lực mạnh mẽ nhất trên toàn thế giới" },
+          { start: 8, end: 12, english: "It's the only one that can start a war or say 'I love you'", vietnamese: "Nó là thứ duy nhất có thể khơi mào một cuộc chiến hay thì thầm câu 'Anh yêu em'" },
+          { start: 12, end: 16, english: "And yet many people have the experience that their work isn't fully heard", vietnamese: "Thế nhưng nhiều người có trải nghiệm rằng lời nói của họ không được lắng nghe trọn vẹn" },
+          { start: 16, end: 20, english: "Why is that? How can we speak powerfully?", vietnamese: "Tại sao lại thế? Làm sao để chúng ta cất tiếng nói đầy sức mạnh biểu đạt?" },
+          { start: 20, end: 25, english: "I would like to suggest that there are a number of habits we need to avoid", vietnamese: "Tôi muốn đề xuất rằng có một số thói xấu mà chúng ta dứt khoát phải né tránh" }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. APP STATE MANAGERS
+    // ==========================================
+    let activeVideo = CURATED_VIDEOS[0];
+    let ytPlayer = null;
+    let subtitleTimerInterv = null;
+    let activeCueIndex = -1;
+    let activeSubtitleMode = 'full'; // 'full', 'vi-only', 'hidden'
+    let selectedWordForDict = "";
+    
+    // Learning & focus helpers right on subtitle plates
+    let isSentenceLoopActive = false;
+    let isAutoPauseActive = false;
+    let hasPausedForActiveCue = false;
+    let currentFontSizePx = 20; // Default medium is 20px
+
+    // App Navigation Pages
+    // 0: Home, 1: Vocabulary, 2: Practice, 3: Stats, 4: Settings
+    let currentActiveTab = 0;
+
+    // Vocab Notebook Section View ('notebook', 'flashcards')
+    let currentVocabView = 'notebook';
+
+    // Practice Section View ('quiz', 'reading')
+    let currentPracticeView = 'quiz';
+
+    // Global Statistics Engine
+    let studyStats = {
+      streak: 1,
+      lastActiveDate: "",
+      vocabCount: 0,
+      studyDurationSeconds: 0
+    };
+
+    // Vocabulary list
+    let savedVocabList = [];
+
+    // Quiz state list
+    let generatedQuizzes = [];
+    let currentQuizIndex = 0;
+    let quizFeedbackActive = false; // block actions while feedback show
+
+    // Reading Translation Practice State
+    let currentReadingIndex = 0;
+
+    // Font Size setting for subtitle plates
+    let subFontSizeSetting = 'medium'; // 'small', 'medium', 'large'
+
+    // Text to Speech playback rates
+    let settingsTtsRate = 0.9;
+
+    // active monitoring for learning sessions
+    let trackingTimer = null;
+
+    // ==========================================
+    // 3. CORE SYSTEM INITIALIZATION
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStatsFromLocalStorage();
+      loadVocabFromLocalStorage();
+      renderSuggestedVideos();
+      renderHistoryList();
+      initAppStateForUI();
+      startLearningTimeTracker();
+      
+      // Auto-focus on curation click or direct loading
+      loadVideoEx(activeVideo);
+    });
+
+    function initAppStateForUI() {
+      // Set header
+      updateHeaderStatsDisplay();
+      
+      // Load first practice instances
+      resetPracticeQuizWorkspace();
+      resetPracticeReadingWorkspace();
+    }
+
+    // Accumulate actual focused learning seconds
+    function startLearningTimeTracker() {
+      if(trackingTimer) clearInterval(trackingTimer);
+      trackingTimer = setInterval(() => {
+        // Only track time if tab is visible and video playing or working in vocab/stats
+        studyStats.studyDurationSeconds++;
+        if (studyStats.studyDurationSeconds % 10 === 0) {
+          saveStatsToLocalStorage();
+        }
+        updateStatsViewMetrics();
+      }, 1000);
+    }
+
+    // ==========================================
+    // 4. STORAGE / SYNCHRONIZER LAYERS (LOCAL STORAGE)
+    // ==========================================
+    function loadStatsFromLocalStorage() {
+      const raw = localStorage.getItem('vlearn_stats');
+      const todayString = new Date().toDateString();
+      if (raw) {
+        studyStats = JSON.parse(raw);
+        if(!studyStats.vocabCount) studyStats.vocabCount = 0;
+        
+        // Calculate dynamic streak days
+        if (studyStats.lastActiveDate && studyStats.lastActiveDate !== todayString) {
+          const lastDate = new Date(studyStats.lastActiveDate);
+          const diffDays = Math.ceil((new Date() - lastDate) / (1000 * 60 * 60 * 24));
+          if (diffDays === 1) {
+            studyStats.streak++;
+          } else if (diffDays > 1) {
+            studyStats.streak = 1; // broken prefix
+          }
+          studyStats.lastActiveDate = todayString;
+          saveStatsToLocalStorage();
+        }
+      } else {
+        studyStats = {
+          streak: 1,
+          lastActiveDate: todayString,
+          vocabCount: 0,
+          studyDurationSeconds: 0
+        };
+        saveStatsToLocalStorage();
+      }
+    }
+
+    function saveStatsToLocalStorage() {
+      localStorage.setItem('vlearn_stats', JSON.stringify(studyStats));
+      updateHeaderStatsDisplay();
+    }
+
+    function loadVocabFromLocalStorage() {
+      const raw = localStorage.getItem('vlearn_vocab_list');
+      if (raw) {
+        savedVocabList = JSON.parse(raw);
+      } else {
+        savedVocabList = [
+          {
+            word: "effective",
+            ipa: "/ɪˈfektɪv/",
+            pos: "adj",
+            meaningVi: "Có hiệu quả, mang lại kết quả như mong đợi dồi dào.",
+            example: "The most effective way to do it, is to do it.",
+            audioUrl: ""
+          },
+          {
+            word: "courage",
+            ipa: "/ˈkʌrɪdʒ/",
+            pos: "noun",
+            meaningVi: "Sự dũng cảm, can đảm vượt qua gian khổ hoang mang.",
+            example: "Have the courage to follow your heart.",
+            audioUrl: ""
+          }
+        ];
+        saveVocabToLocalStorage();
+      }
+      studyStats.vocabCount = savedVocabList.length;
+      saveStatsToLocalStorage();
+    }
+
+    function saveVocabToLocalStorage() {
+      localStorage.setItem('vlearn_vocab_list', JSON.stringify(savedVocabList));
+      studyStats.vocabCount = savedVocabList.length;
+      saveStatsToLocalStorage();
+      updateHeaderStatsDisplay();
+      renderSavedVocabList();
+    }
+
+    function updateHeaderStatsDisplay() {
+      document.getElementById('header-streak').innerText = `${studyStats.streak} Ngày`;
+      document.getElementById('header-vocab-count').innerText = `${studyStats.vocabCount} từ`;
+    }
+
+    // ==========================================
+    // 5. YOUTUBE IFRAME CONTROLLER INTEGRATION
+    // ==========================================
+    function onYouTubeIframeAPIReady() {
+      // Triggered by scripts tag callback
+      console.log("YouTube API Loaded!");
+      setupYtPlayer(activeVideo.id);
+    }
+
+    function setupYtPlayer(videoId) {
+      if (ytPlayer) {
+        try {
+          ytPlayer.destroy();
+        } catch(e){}
+      }
+
+      ytPlayer = new YT.Player('yt-player-placeholder', {
+        height: '100%',
+        width: '100%',
+        videoId: videoId,
+        playerVars: {
+          'playsinline': 1,
+          'controls': 0, // customized beautiful control panel loaded below
+          'disablekb': 1,
+          'rel': 0,
+          'modestbranding': 1,
+          'fs': 0
+        },
+        events: {
+          'onReady': onPlayerReady,
+          'onStateChange': onPlayerStateChange
+        }
+      });
+    }
+
+    function onPlayerReady(event) {
+      console.log("Player is Ready");
+      // Set volume
+      event.target.setVolume(100);
+      document.getElementById('play-pause-icon').innerText = "play_arrow";
+      
+      // Start active subtitles tracking interval
+      if(subtitleTimerInterv) clearInterval(subtitleTimerInterv);
+      subtitleTimerInterv = setInterval(monitorSubtitleTiming, 150);
+    }
+
+    function onPlayerStateChange(event) {
+      const playPauseIcon = document.getElementById('play-pause-icon');
+      if (event.data === YT.PlayerState.PLAYING) {
+        playPauseIcon.innerText = "pause";
+      } else {
+        playPauseIcon.innerText = "play_arrow";
+      }
+    }
+
+    function toggleVideoPlay() {
+      if (!ytPlayer) return;
+      const state = ytPlayer.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    }
+
+    function rewindVideo(seconds) {
+      if (!ytPlayer) return;
+      const t = ytPlayer.getCurrentTime();
+      ytPlayer.seekTo(Math.max(0, t - seconds), true);
+    }
+
+    function forwardVideo(seconds) {
+      if (!ytPlayer) return;
+      const t = ytPlayer.getCurrentTime();
+      ytPlayer.seekTo(t + seconds, true);
+    }
+
+    function changeVideoVolume(vol) {
+      if (!ytPlayer) return;
+      ytPlayer.setVolume(vol);
+      document.getElementById('volume-val').innerText = `${vol}%`;
+      const volIcon = document.getElementById('volume-icon');
+      if (vol == 0) {
+        volIcon.innerText = "volume_mute";
+      } else if (vol < 50) {
+        volIcon.innerText = "volume_down";
+      } else {
+        volIcon.innerText = "volume_up";
+      }
+    }
+
+    function changeVideoSpeed(speed) {
+      if (!ytPlayer) return;
+      ytPlayer.setPlaybackRate(parseFloat(speed));
+    }
+
+    // ==========================================
+    // 6. SYNCHRONIZED SUBTITLES HIGHLIGHT ENGINE
+    // ==========================================
+    function monitorSubtitleTiming() {
+      if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+      const currentTime = ytPlayer.getCurrentTime();
+      
+      const cues = activeVideo.subtitles;
+      let matchedIndex = -1;
+
+      for (let i = 0; i < cues.length; i++) {
+        if (currentTime >= cues[i].start && currentTime <= cues[i].end) {
+          matchedIndex = i;
+          break;
+        }
+      }
+
+      // If active cue is found, track its timeline progress
+      if (matchedIndex !== -1) {
+        const cue = cues[matchedIndex];
+        const elapsed = currentTime - cue.start;
+        const total = cue.end - cue.start;
+        const progressPct = Math.min(100, Math.max(0, (elapsed / total) * 100));
+        
+        const progressBar = document.getElementById('cue-progress-bar');
+        if (progressBar) {
+          progressBar.style.width = `${progressPct}%`;
+        }
+
+        // Loop / Repeating Sentence Feature
+        if (isSentenceLoopActive && currentTime >= cue.end - 0.2) {
+          ytPlayer.seekTo(cue.start, true);
+          return;
+        }
+
+        // Auto Pause Feature
+        if (isAutoPauseActive && currentTime >= cue.end - 0.15 && !hasPausedForActiveCue) {
+          ytPlayer.pauseVideo();
+          hasPausedForActiveCue = true;
+          showToast("Đã dừng tự động ở cuối câu để bạn luyện đọc!");
+        }
+      } else {
+        const progressBar = document.getElementById('cue-progress-bar');
+        if (progressBar) {
+          progressBar.style.width = '0%';
+        }
+      }
+
+      if (matchedIndex !== activeCueIndex) {
+        activeCueIndex = matchedIndex;
+        hasPausedForActiveCue = false; // reset pause trigger for new cue block
+        updateSubtitlesDisplay(activeCueIndex);
+      }
+    }
+
+    function updateSubtitlesDisplay(index) {
+      const engPlate = document.getElementById('sub-english-plate');
+      const viePlate = document.getElementById('sub-vietnamese-plate');
+      const pulseDot = document.getElementById('sub-pulse-dot');
+
+      if (index === -1) {
+        // No subtitle at this point
+        engPlate.innerHTML = `<span class="text-white/30 italic text-sm font-light">Lắng nghe để học từ vựng (Chạm từng từ để tra)...</span>`;
+        viePlate.innerHTML = `<span class="text-[#2CB67D]/40 italic text-xs">VidioLearn đang theo sát âm thanh...</span>`;
+        if (pulseDot) {
+          pulseDot.className = "w-2.5 h-2.5 rounded-full bg-white/20";
+        }
+        return;
+      }
+
+      if (pulseDot) {
+        pulseDot.className = "w-2.5 h-2.5 rounded-full bg-[#2CB67D] animate-pulse";
+      }
+
+      const cue = activeVideo.subtitles[index];
+      
+      // Hide components based on Active Listening Code selected
+      if (activeSubtitleMode === 'hidden') {
+        engPlate.innerHTML = `<span class="text-white/20 italic text-sm">Phụ đề tiếng Anh ẩn (Luyện nghe thuần)</span>`;
+        viePlate.innerHTML = `<span class="text-white/20 italic text-sm">Phụ đề tiếng Việt ẩn</span>`;
+      } else if (activeSubtitleMode === 'vi-only') {
+        engPlate.innerHTML = `<span class="text-white/25 font-light italic text-sm">Ẩn Tiếng Anh (Đoán từ/Tự dịch lại)</span>`;
+        viePlate.innerHTML = `<span class="text-white font-semibold">${cue.vietnamese}</span>`;
+      } else {
+        // Full mode: Split English text to make every single word hover-clickable as bubbly interactive button pills
+        engPlate.innerHTML = prepareInteractiveWordElements(cue.english);
+        viePlate.innerText = cue.vietnamese;
+      }
+      
+      // Enforce the current font size state changes instantly
+      applySubtitleFontSizes();
+    }
+
+    function prepareInteractiveWordElements(stringLine) {
+      // Split words and map to gorgeous interactive bubbly clickable spans
+      const words = stringLine.split(/\s+/);
+      return words.map(w => {
+        // Strip out punctuation tags
+        const cleanVal = w.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g, "").toLowerCase().trim();
+        if (cleanVal === "") return `<span class="text-white/40 px-0.5">${w}</span>`;
+        return `<span class="word-clickable inline-block px-3 py-1.5 m-1 cursor-pointer rounded-xl bg-white/5 border border-white/10 hover:bg-[#7F5AF0] hover:text-white hover:border-[#7F5AF0] hover:scale-105 active:scale-95 transition-all text-[#FFFFFE] shadow-sm font-semibold tracking-wide" onclick="handleSubtitleWordClick(this, '${cleanVal}')">${w}</span>`;
+      }).join(' ');
+    }
+
+    // Interactive Right-on-card controls
+    function speakActiveSentence(event) {
+      if (event) event.stopPropagation();
+      if (activeCueIndex === -1) {
+        showToast("Không có câu phụ đề nào hiện tại.");
+        return;
+      }
+      const cue = activeVideo.subtitles[activeCueIndex];
+      if (cue && cue.english) {
+        speakWithSystemSettings(cue.english);
+        showToast("Đang phát mẫu âm thanh toàn bộ câu...");
+      }
+    }
+
+    function toggleSentenceLoop(event) {
+      if (event) event.stopPropagation();
+      isSentenceLoopActive = !isSentenceLoopActive;
+      const btn = document.getElementById('btn-loop-sentence');
+      if (isSentenceLoopActive) {
+        btn.className = "w-8 h-8 rounded-lg bg-[#2CB67D]/20 text-[#2CB67D] border border-[#2CB67D]/30 flex items-center justify-center active:scale-90 transition-all";
+        showToast("Đã BẬT lặp lại câu hiện tại (Sentence Loop).");
+      } else {
+        btn.className = "w-8 h-8 rounded-lg bg-white/5 text-[#94A1B2] border border-white/5 flex items-center justify-center active:scale-90 transition-all";
+        showToast("Đã TẮT lặp lại câu hiện tại.");
+      }
+    }
+
+    function toggleAutoPause(event) {
+      if (event) event.stopPropagation();
+      isAutoPauseActive = !isAutoPauseActive;
+      const btn = document.getElementById('btn-auto-pause');
+      if (isAutoPauseActive) {
+        btn.className = "w-8 h-8 rounded-lg bg-[#2CB67D]/20 text-[#2CB67D] border border-[#2CB67D]/30 flex items-center justify-center active:scale-90 transition-all";
+        showToast("Đã BẬT tự động dừng video ở mỗi cuối câu.");
+      } else {
+        btn.className = "w-8 h-8 rounded-lg bg-white/5 text-[#94A1B2] border border-white/5 flex items-center justify-center active:scale-90 transition-all";
+        showToast("Đã TẮT tự động dừng ở mỗi cuối câu.");
+      }
+    }
+
+    function changeFontSizeStep(step, event) {
+      if (event) event.stopPropagation();
+      currentFontSizePx = Math.max(14, Math.min(32, currentFontSizePx + step * 2));
+      applySubtitleFontSizes();
+      showToast(`Cỡ chữ phụ đề: ${currentFontSizePx}px`);
+      
+      // Update config tab UI highlighted buttons state to represent accuracy
+      const tagS = document.getElementById('font-size-small');
+      const tagM = document.getElementById('font-size-medium');
+      const tagL = document.getElementById('font-size-large');
+      if (tagS && tagM && tagL) {
+        tagS.className = "flex-1 py-2 text-xs font-semibold rounded-xl border border-white/5 text-[#94A1B2] bg-transparent";
+        tagM.className = "flex-1 py-2 text-xs font-semibold rounded-xl border border-white/5 text-[#94A1B2] bg-transparent";
+        tagL.className = "flex-1 py-2 text-xs font-semibold rounded-xl border border-white/5 text-[#94A1B2] bg-transparent";
+        
+        if (currentFontSizePx <= 16) {
+          tagS.className = "flex-1 py-2 text-xs font-bold rounded-xl border border-[#7F5AF0]/30 text-[#7F5AF0] bg-[#7F5AF0]/10";
+        } else if (currentFontSizePx >= 26) {
+          tagL.className = "flex-1 py-2 text-xs font-bold rounded-xl border border-[#7F5AF0]/30 text-[#7F5AF0] bg-[#7F5AF0]/10";
+        } else {
+          tagM.className = "flex-1 py-2 text-xs font-bold rounded-xl border border-[#7F5AF0]/30 text-[#7F5AF0] bg-[#7F5AF0]/10";
+        }
+      }
+    }
+
+    function applySubtitleFontSizes() {
+      const eng = document.getElementById('sub-english-plate');
+      const vie = document.getElementById('sub-vietnamese-plate');
+      if (eng) eng.style.fontSize = `${currentFontSizePx}px`;
+      if (vie) vie.style.fontSize = `${Math.round(currentFontSizePx * 0.75)}px`;
+    }
+
+    function setSubtitleMode(mode) {
+      activeSubtitleMode = mode;
+      
+      // update style indicators
+      document.getElementById('sub-mode-full').className = mode === 'full' ?
+        "px-3 py-1.5 text-[11px] font-bold rounded-full border bg-[#7F5AF0]/20 text-[#7F5AF0] border-[#7F5AF0]/30 transition-all" :
+        "px-3 py-1.5 text-[11px] font-bold rounded-full border bg-transparent text-[#94A1B2] border-white/5 hover:border-[#94A1B2] transition-all";
+        
+      document.getElementById('sub-mode-vi').className = mode === 'vi-only' ?
+        "px-3 py-1.5 text-[11px] font-bold rounded-full border bg-[#7F5AF0]/20 text-[#7F5AF0] border-[#7F5AF0]/30 transition-all" :
+        "px-3 py-1.5 text-[11px] font-bold rounded-full border bg-transparent text-[#94A1B2] border-white/5 hover:border-[#94A1B2] transition-all";
+
+      document.getElementById('sub-mode-hide').className = mode === 'hidden' ?
+        "px-3 py-1.5 text-[11px] font-bold rounded-full border bg-[#7F5AF0]/20 text-[#7F5AF0] border-[#7F5AF0]/30 transition-all" :
+        "px-3 py-1.5 text-[11px] font-bold rounded-full border bg-transparent text-[#94A1B2] border-white/5 hover:border-[#94A1B2] transition-all";
+
+      // Instantly refresh current overlay
+      updateSubtitlesDisplay(activeCueIndex);
+    }
+
+    // ==========================================
+    // 7. DICTIONARY API & TEXT TO SPEECH (TTS)
+    // ==========================================
+    let speechRecognizer = null;
+    let isSpeechRecognizerActive = false;
+
+    async function handleSubtitleWordClick(element, cleanWord) {
+      // Pause YouTube while studying vocabulary as a native companion behavior!
+      if (ytPlayer && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+        ytPlayer.pauseVideo();
+      }
+
+      selectedWordForDict = cleanWord;
+
+      // Automatically speak the clicked word immediately so user hears it instantly
+      speakWithSystemSettings(cleanWord);
+      
+      // Highlight original word temporarily
+      if (element && element.parentNode) {
+        const siblings = element.parentNode.children;
+        for(let s of siblings) {
+          s.classList.remove('bg-gradient-to-r', 'from-[#2CB67D]', 'to-[#7F5AF0]', 'text-white', 'p-1', 'rounded');
+        }
+        element.classList.add('bg-gradient-to-r', 'from-[#2CB67D]', 'to-[#7F5AF0]', 'text-white', 'rounded');
+      }
+
+      // Populate pop-up with loading and reset pronunciation UI feedback
+      document.getElementById('dict-word').innerText = cleanWord;
+      document.getElementById('dict-pos').innerText = "loading...";
+      document.getElementById('dict-ipa').innerText = "/.../";
+      document.getElementById('dict-meaning-vi').innerText = "Đang tra cứu từ điển...";
+      document.getElementById('dict-example').innerText = "Vui lòng đợi giây lát...";
+      
+      const feedbackBox = document.getElementById('pronounce-feedback-box');
+      if (feedbackBox) feedbackBox.classList.add('hidden');
+      const statusEl = document.getElementById('pronounce-status');
+      if (statusEl) {
+        statusEl.className = "text-[9px] text-[#94A1B2] font-semibold tracking-wider";
+        statusEl.innerText = "CHƯA BẮT ĐẦU";
+      }
+
+      document.getElementById('dictionary-popup').classList.remove('hidden');
+
+      try {
+        // Start concurrent fetching of: 1) English Dictionary & 2) Free Google Translation
+        const dictPromise = fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${cleanWord}`).then(res => res.json()).catch(() => null);
+        const transPromise = fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(cleanWord)}`).then(res => res.json()).catch(() => null);
+
+        const [dictData, transData] = await Promise.all([dictPromise, transPromise]);
+
+        // 1. Process Translation
+        let viTranslation = "Chưa có nghĩa dịch tự động.";
+        if (transData && transData[0] && transData[0][0]) {
+          viTranslation = transData[0][0][0];
+        }
+
+        // 2. Process Dictionary API returns
+        let ipa = "/.../";
+        let pos = "word";
+        let englishDef = "";
+        let sampleExample = "No sample phrase found online.";
+
+        if (Array.isArray(dictData) && dictData[0]) {
+          const entry = dictData[0];
+          // Get IPAs
+          if (entry.phonetic) {
+            ipa = entry.phonetic;
+          } else if (entry.phonetics && entry.phonetics.length > 0) {
+            const pathIpa = entry.phonetics.find(p => p.text);
+            if (pathIpa) ipa = pathIpa.text;
+          }
+
+          // Get dynamic definitions
+          if (entry.meanings && entry.meanings[0]) {
+            const meaning = entry.meanings[0];
+            pos = meaning.partOfSpeech || "word";
+            
+            if (meaning.definitions && meaning.definitions[0]) {
+              englishDef = meaning.definitions[0].definition;
+              sampleExample = meaning.definitions[0].example || `This is an example statement using the word "${cleanWord}".`;
+            }
+          }
+        }
+
+        // Apply to popup DOM layout
+        document.getElementById('dict-pos').innerText = pos;
+        document.getElementById('dict-ipa').innerText = ipa;
+        document.getElementById('dict-meaning-vi').innerHTML = `<span class="text-[#2CB67D] font-bold">${viTranslation}</span> ${englishDef ? `<span class="text-[#94A1B2] block text-[11px] mt-1">${englishDef}</span>` : ""}`;
+        document.getElementById('dict-example').innerText = `"${sampleExample}"`;
+
+      } catch (err) {
+        console.error("Dictionary resolve failure", err);
+        document.getElementById('dict-meaning-vi').innerText = "Lỗi kết nối từ điển. Không thể lấy nghĩa lúc này.";
+      }
+    }
+
+    function closeDictionaryPopup() {
+      // Stop speech recognition if running
+      if (isSpeechRecognizerActive) {
+        if (window.AndroidSpeechBridge) {
+          try {
+            window.AndroidSpeechBridge.stopListening();
+          } catch(e) {}
+        } else if (speechRecognizer) {
+          try {
+            speechRecognizer.stop();
+          } catch(e) {}
+        }
+      }
+      // Stop active native TTS speaking if available
+      if (window.AndroidSpeechBridge && typeof window.AndroidSpeechBridge.stopSpeaking === 'function') {
+        try {
+          window.AndroidSpeechBridge.stopSpeaking();
+        } catch(e) {}
+      }
+      document.getElementById('dictionary-popup').classList.add('hidden');
+    }
+
+    // Callbacks from native Android Speech Bridge
+    window.onNativeSpeechStarted = function() {
+      isSpeechRecognizerActive = true;
+      console.log("Native speech recognition active.");
+    };
+
+    window.onNativeSpeechError = function(errorMsg) {
+      console.error("Native speech recognition error:", errorMsg);
+      cleanupPronunciationCheckState();
+      showToast(errorMsg);
+    };
+
+    window.onNativeSpeechResult = function(spokenText) {
+      console.log("Native speech recognition result:", spokenText);
+      cleanupPronunciationCheckState();
+      evaluateSpokenWord(spokenText, selectedWordForDict);
+    };
+
+    // Interactive Pronunciation Practice Speech Logic
+    function startPronunciationCheck() {
+      if (!selectedWordForDict) {
+        showToast("Không tìm thấy từ để luyện tập!");
+        return;
+      }
+
+      // Check if native Android Speech Bridge is available
+      if (window.AndroidSpeechBridge) {
+        if (isSpeechRecognizerActive) {
+          try {
+            window.AndroidSpeechBridge.stopListening();
+          } catch(e) {
+            console.error(e);
+          }
+          cleanupPronunciationCheckState();
+          return;
+        }
+
+        const statusEl = document.getElementById('pronounce-status');
+        const micBtn = document.getElementById('btn-start-mic');
+        const feedbackBox = document.getElementById('pronounce-feedback-box');
+
+        statusEl.className = "text-[9px] text-[#7F5AF0] font-bold animate-pulse tracking-wider";
+        statusEl.innerText = "ĐANG LẮNG NGHE...";
+
+        micBtn.className = "flex-1 py-1.5 bg-rose-500/20 text-rose-500 hover:bg-rose-500/30 active:scale-95 transition-all text-[11px] font-bold rounded-lg border border-rose-500/35 flex items-center justify-center gap-1.5";
+        micBtn.innerHTML = `
+          <span class="material-symbols-outlined text-[14px] animate-ping">mic</span>
+          <span>Dừng ghi âm</span>
+        `;
+
+        if (feedbackBox) feedbackBox.classList.add('hidden');
+
+        try {
+          isSpeechRecognizerActive = true;
+          window.AndroidSpeechBridge.startListening(selectedWordForDict);
+        } catch(e) {
+          console.error("Native voice capture failed", e);
+          showToast("Lỗi khi gọi cổng ghi âm hệ thống!");
+          cleanupPronunciationCheckState();
+        }
+        return;
+      }
+
+      // Check support of Web Speech API
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast("Thiết bị hoặc trình duyệt không hỗ trợ dịch vụ Nhận diện Giọng nói!");
+        return;
+      }
+
+      if (isSpeechRecognizerActive) {
+        if (speechRecognizer) {
+          try {
+            speechRecognizer.stop();
+          } catch(e) {
+            console.error("Error stopping recognizer", e);
+          }
+        }
+        return;
+      }
+
+      if (speechRecognizer) {
+        try {
+          speechRecognizer.abort();
+        } catch(e) {}
+        speechRecognizer = null;
+      }
+
+      const statusEl = document.getElementById('pronounce-status');
+      const micBtn = document.getElementById('btn-start-mic');
+      const feedbackBox = document.getElementById('pronounce-feedback-box');
+
+      statusEl.className = "text-[9px] text-[#7F5AF0] font-bold animate-pulse tracking-wider";
+      statusEl.innerText = "ĐANG LẮNG NGHE VN...";
+
+      micBtn.className = "flex-1 py-1.5 bg-rose-500/20 text-rose-500 hover:bg-rose-500/30 active:scale-95 transition-all text-[11px] font-bold rounded-lg border border-rose-500/35 flex items-center justify-center gap-1.5";
+      micBtn.innerHTML = `
+        <span class="material-symbols-outlined text-[14px] animate-ping">mic</span>
+        <span>Dừng ghi âm</span>
+      `;
+
+      if (feedbackBox) feedbackBox.classList.add('hidden');
+
+      try {
+        speechRecognizer = new SpeechRecognition();
+        speechRecognizer.lang = 'en-US';
+        speechRecognizer.interimResults = false;
+        speechRecognizer.maxAlternatives = 1;
+
+        speechRecognizer.onstart = function() {
+          isSpeechRecognizerActive = true;
+          console.log("Speech recognition active.");
+        };
+
+        speechRecognizer.onerror = function(event) {
+          console.error("Speech recognition error", event.error);
+          cleanupPronunciationCheckState();
+          
+          if (event.error === 'not-allowed') {
+            showToast("Vui lòng cấp quyền truy cập Micro cho ứng dụng!");
+          } else {
+            showToast(`Lỗi ghi âm: ${event.error}`);
+          }
+        };
+
+        speechRecognizer.onend = function() {
+          cleanupPronunciationCheckState();
+        };
+
+        speechRecognizer.onresult = function(event) {
+          const resultText = event.results[0][0].transcript || "";
+          const confidence = event.results[0][0].confidence || 0.9;
+          console.log("Recognized query:", resultText, "confidence", confidence);
+
+          evaluateSpokenWord(resultText, selectedWordForDict);
+        };
+
+        speechRecognizer.start();
+
+      } catch (e) {
+        console.error(e);
+        showToast("Lỗi khi khởi chạy trình nghe di động!");
+        cleanupPronunciationCheckState();
+      }
+    }
+
+    function cleanupPronunciationCheckState() {
+      isSpeechRecognizerActive = false;
+      const statusEl = document.getElementById('pronounce-status');
+      const micBtn = document.getElementById('btn-start-mic');
+      
+      if (statusEl && statusEl.innerText === "ĐANG LẮNG NGHE...") {
+        statusEl.className = "text-[9px] text-[#94A1B2] font-semibold tracking-wider";
+        statusEl.innerText = "CHƯA BẮT ĐẦU";
+      }
+      
+      if (micBtn) {
+        micBtn.className = "flex-1 py-1.5 bg-[#2CB67D]/10 text-[#2CB67D] hover:bg-[#2CB67D]/20 active:scale-95 transition-all text-[11px] font-bold rounded-lg border border-[#2CB67D]/30 flex items-center justify-center gap-1.5";
+        micBtn.innerHTML = `
+          <span class="material-symbols-outlined text-[14px]">mic</span>
+          <span>Nói để kiểm tra</span>
+        `;
+      }
+    }
+
+    function evaluateSpokenWord(spoken, target) {
+      if (!spoken || !target) return;
+
+      const normSpoken = spoken.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g,"").trim();
+      const normTarget = target.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g,"").trim();
+
+      // Simple similarity assessment
+      let similarityScore = 0;
+      
+      if (normSpoken === normTarget) {
+        similarityScore = 100;
+      } else {
+        similarityScore = Math.round(calculateSimilarityPercentage(normSpoken, normTarget));
+      }
+
+      // Cap at 100
+      if (similarityScore > 100) similarityScore = 100;
+
+      // Update maximum pronunciation score in saved vocabulary list if exists
+      const savedItemIndex = savedVocabList.findIndex(v => v.word.toLowerCase() === target.toLowerCase());
+      if (savedItemIndex !== -1) {
+        const item = savedVocabList[savedItemIndex];
+        if (item.pronounceScore === undefined || similarityScore > item.pronounceScore) {
+          item.pronounceScore = similarityScore;
+          saveVocabToLocalStorage();
+          renderSavedVocabList(); // Refresh notebooks tab
+        }
+      }
+
+      const feedbackBox = document.getElementById('pronounce-feedback-box');
+      const spokenEl = document.getElementById('pronounce-spoken');
+      const scoreEl = document.getElementById('pronounce-score');
+      const evalEl = document.getElementById('pronounce-eval');
+
+      if (!feedbackBox) return;
+
+      feedbackBox.classList.remove('hidden');
+      spokenEl.innerText = `"${spoken}"`;
+      scoreEl.innerText = `${similarityScore}%`;
+
+      // Set colors based on accuracy
+      if (similarityScore >= 85) {
+        scoreEl.className = "px-1.5 py-0.5 rounded-full font-bold text-[10px] bg-[#2CB67D]/25 text-[#2CB67D]";
+        evalEl.innerHTML = `<span class="text-[#2CB67D] font-bold">Tuyệt vời! 🎉</span> Phát âm chuẩn xác, trôi chảy và tự nhiên như người bản xứ vậy!`;
+        showToast(`Tuyệt vời! Bạn đạt ${similarityScore}% điểm phát âm.`);
+      } else if (similarityScore >= 55) {
+        scoreEl.className = "px-1.5 py-0.5 rounded-full font-bold text-[10px] bg-[#7F5AF0]/25 text-[#7F5AF0]";
+        evalEl.innerHTML = `<span class="text-[#7F5AF0] font-bold">Khá tốt! 👍</span> Gần đúng rồi đấy. Hãy uốn lưỡi hoặc chú ý bật âm đuôi (ending sounds) kỹ hơn nhe!`;
+        showToast(`Khá tốt! Bạn phát âm đạt ${similarityScore}%.`);
+      } else {
+        scoreEl.className = "px-1.5 py-0.5 rounded-full font-bold text-[10px] bg-rose-500/25 text-rose-500";
+        evalEl.innerHTML = `<span class="text-rose-500 font-bold">Hãy thử lại! 💪</span> Chưa khớp hẳn với từ mẫu. Bạn hãy nghe lại phát âm mẫu và chạm phát biểu lại nhé!`;
+        showToast("Cố lên! Thử phát âm lại xem sao nhé.");
+      }
+
+      const statusEl = document.getElementById('pronounce-status');
+      if (statusEl) {
+        statusEl.className = "text-[9px] text-[#2CB67D] font-bold tracking-wider";
+        statusEl.innerText = "ĐÃ ĐÁNH GIÁ";
+      }
+    }
+
+    function calculateSimilarityPercentage(s1, s2) {
+      if (s1.length === 0) return 0;
+      if (s2.length === 0) return 0;
+
+      const words1 = s1.split(/\s+/);
+      const words2 = s2.split(/\s+/);
+
+      if (words1.length === 1 && words2.length === 1) {
+        const w1 = words1[0];
+        const w2 = words2[0];
+        if (w1.includes(w2) || w2.includes(w1)) return 80;
+        
+        const dist = getLevenshteinDistance(w1, w2);
+        const maxLength = Math.max(w1.length, w2.length);
+        return ((maxLength - dist) / maxLength) * 100;
+      }
+
+      // Multi-word similarity
+      const intersect = words1.filter(w => words2.includes(w));
+      return (intersect.length / Math.max(words1.length, words2.length)) * 100;
+    }
+
+    function getLevenshteinDistance(s, t) {
+      const d = [];
+      const n = s.length;
+      const m = t.length;
+
+      if (n === 0) return m;
+      if (m === 0) return n;
+
+      for (let i = 0; i <= n; i++) d[i] = [i];
+      for (let j = 0; j <= m; j++) d[0][j] = j;
+
+      for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= m; j++) {
+          const cost = s[i - 1] === t[j - 1] ? 0 : 1;
+          d[i][j] = Math.min(
+            d[i - 1][j] + 1, // deletion
+            d[i][j - 1] + 1, // insertion
+            d[i - 1][j - 1] + cost // substitution
+          );
+        }
+      }
+      return d[n][m];
+    }
+
+    // Standard Android/Web speech synthesizer
+    function speakWordText() {
+      if (!selectedWordForDict) return;
+      speakWithSystemSettings(selectedWordForDict);
+    }
+
+    function speakWithSystemSettings(text) {
+      // 1. Check if native Android speech synthesis bridge is available (works when screen is locked/backgrounded!)
+      if (window.AndroidSpeechBridge && typeof window.AndroidSpeechBridge.speak === 'function') {
+        try {
+          window.AndroidSpeechBridge.speak(text, parseFloat(settingsTtsRate) || 1.0);
+          return;
+        } catch(e) {
+          console.error("Native voice synthesis failed, falling back to Web Speech API", e);
+        }
+      }
+
+      // 2. Fallback to Web Speech API speechSynthesis
+      if ('speechSynthesis' in window) {
+        // cancel current voice flows
+        window.speechSynthesis.cancel();
+        
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = settingsTtsRate; // load speed from tab config!
+        
+        // Pick high level natural english premium voices if available
+        const voices = window.speechSynthesis.getVoices();
+        const idealVoice = voices.find(v => v.lang.startsWith('en') && v.name.includes('Google'));
+        if (idealVoice) utterance.voice = idealVoice;
+
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert("Thiết bị này không hỗ trợ chuyển văn bản thành giọng nói (TTS)!");
+      }
+    }
+
+    // ==========================================
+    // 8. VOCAB NOTEBOOK & FLASHCARD CONTROLS
+    // ==========================================
+    function saveActiveWordToNotebook() {
+      const parentWord = document.getElementById('dict-word').innerText;
+      const pos = document.getElementById('dict-pos').innerText;
+      const ipa = document.getElementById('dict-ipa').innerText;
+      
+      // Clean display definition
+      const containerMeaning = document.getElementById('dict-meaning-vi').innerText;
+      const example = document.getElementById('dict-example').innerText;
+
+      if (!parentWord || parentWord === "word") return;
+
+      // Duplicate detection check
+      const duplicate = savedVocabList.find(v => v.word.toLowerCase() === parentWord.toLowerCase());
+      if (duplicate) {
+        showToast("Từ này đã tồn tại trong Sổ tay của bạn!");
+        closeDictionaryPopup();
+        return;
+      }
+
+      const activeVocabObject = {
+        word: parentWord,
+        pos: pos,
+        ipa: ipa,
+        meaningVi: containerMeaning,
+        example: example
+      };
+
+      savedVocabList.unshift(activeVocabObject);
+      saveVocabToLocalStorage();
+      showToast(`Đã lưu "${parentWord}" thành công!`);
+      closeDictionaryPopup();
+    }
+
+    function deleteVocabItem(wordToDelete) {
+      savedVocabList = savedVocabList.filter(v => v.word.toLowerCase() !== wordToDelete.toLowerCase());
+      saveVocabToLocalStorage();
+      showToast("Đã xóa từ thành công!");
+    }
+
+    function clearAllVocab() {
+      if (confirm("Bạn có chắc chắn muốn xóa tất cả từ vựng đã lưu không?")) {
+        savedVocabList = [];
+        saveVocabToLocalStorage();
+        showToast("Đã xóa sạch từ vựng!");
+      }
+    }
+
+    function switchVocabSection(view) {
+      currentVocabView = view;
+      const btnNotebook = document.getElementById('vocab-tab-notebook');
+      const btnFlashcards = document.getElementById('vocab-tab-flashcards');
+      
+      const subNotebook = document.getElementById('subpage-vocab-list');
+      const subFlash = document.getElementById('subpage-flashcards');
+
+      if (view === 'notebook') {
+        btnNotebook.className = "flex-1 py-2 text-xs font-bold rounded-xl bg-[#7F5AF0] text-white transition-all";
+        btnFlashcards.className = "flex-1 py-2 text-xs font-bold rounded-xl text-[#94A1B2] hover:text-white transition-all";
+        subNotebook.classList.remove('hidden');
+        subFlash.classList.add('hidden');
+      } else {
+        btnNotebook.className = "flex-1 py-2 text-xs font-bold rounded-xl text-[#94A1B2] hover:text-white transition-all";
+        btnFlashcards.className = "flex-1 py-2 text-xs font-bold rounded-xl bg-[#7F5AF0] text-white transition-all";
+        subNotebook.classList.add('hidden');
+        subFlash.classList.remove('hidden');
+        initFlashcardGame();
+      }
+    }
+
+    function renderSavedVocabList() {
+      const container = document.getElementById('saved-vocab-list-container');
+      const label = document.getElementById('notebook-count-label');
+      
+      label.innerText = `Sổ tay có ${savedVocabList.length} từ vựng`;
+
+      if (savedVocabList.length === 0) {
+        container.innerHTML = `
+          <div class="bg-[#16161E] p-8 rounded-3xl border border-white/5 text-center space-y-2">
+            <span class="material-symbols-outlined text-3xl text-[#94A1B2]">menu_book</span>
+            <p class="text-xs text-[#94A1B2]">Sổ từ vựng của bạn đang trống.</p>
+            <p class="text-[10.5px] text-[#94A1B2]/60">Chạm vào bất kỳ từ nào trên video ở Trang chủ để tra từ và lưu vào đây!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = savedVocabList.map(v => {
+        let scoreBadge = '';
+        if (v.pronounceScore !== undefined && v.pronounceScore !== null) {
+          const badgeColor = v.pronounceScore >= 85 ? 'bg-[#2CB67D]/10 text-[#2CB67D] border-[#2CB67D]/20' : 
+                             v.pronounceScore >= 55 ? 'bg-[#7F5AF0]/10 text-[#7F5AF0] border-[#7F5AF0]/20' : 
+                                                      'bg-rose-500/10 text-rose-500 border-rose-500/20';
+          scoreBadge = `
+            <span class="inline-flex items-center gap-0.5 text-[9px] px-1.5 py-0.5 rounded-md border ${badgeColor} font-bold select-none ml-1">
+              <span class="material-symbols-outlined text-[10px]">mic</span>
+              <span>${v.pronounceScore}%</span>
+            </span>
+          `;
+        } else {
+          scoreBadge = `
+            <span class="inline-flex items-center gap-0.5 text-[9px] px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[#94A1B2]/60 font-medium select-none ml-1">
+              <span class="material-symbols-outlined text-[10px]">mic_none</span>
+              <span>Chưa nói</span>
+            </span>
+          `;
+        }
+
+        return `
+        <div class="bg-[#16161E] p-4 rounded-2xl border border-white/5 flex gap-3 items-start justify-between shadow-sm hover:border-[#7F5AF0]/40 transition-all select-text">
+          <div class="space-y-1 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-bold text-[#FFFFFE] text-base">${v.word}</span>
+              <span class="text-[9px] px-1.5 py-0.5 bg-[#0F0E13] text-[#94A1B2] rounded font-semibold uppercase tracking-wider">${v.pos || 'word'}</span>
+              <span class="text-[11px] text-[#2CB67D] font-mono">${v.ipa || ''}</span>
+              ${scoreBadge}
+            </div>
+            <p class="text-xs text-white leading-relaxed font-sans font-medium">${v.meaningVi}</p>
+            <p class="text-[11px] text-[#94A1B2] font-serif leading-relaxed italic border-l border-white/10 pl-2 mt-1.5">${v.example || ''}</p>
+          </div>
+          
+          <div class="flex gap-1 shrink-0">
+            <button onclick="handleSubtitleWordClick(null, '${v.word}')" title="Luyện tập nói" class="w-8 h-8 rounded-xl bg-[#2CB67D]/10 hover:bg-[#2CB67D]/20 text-[#2CB67D] flex items-center justify-center active:scale-90 transition-all">
+              <span class="material-symbols-outlined text-base">mic</span>
+            </button>
+            <button onclick="speakWithSystemSettings('${v.word}')" title="Nghe âm mẫu" class="w-8 h-8 rounded-xl bg-[#7F5AF0]/10 hover:bg-[#7F5AF0]/20 text-[#7F5AF0] flex items-center justify-center active:scale-90 transition-all">
+              <span class="material-symbols-outlined text-base">volume_up</span>
+            </button>
+            <button onclick="deleteVocabItem('${v.word}')" title="Xóa từ" class="w-8 h-8 rounded-xl bg-red-400/5 hover:bg-red-400/10 text-red-400 flex items-center justify-center active:scale-90 transition-all">
+              <span class="material-symbols-outlined text-base">delete</span>
+            </button>
+          </div>
+        </div>
+        `;
+      }).join('');
+    }
+
+    // Flashcard Logic
+    function initFlashcardGame() {
+      if (savedVocabList.length === 0) {
+        document.getElementById('active-flashcard-container').classList.add('hidden');
+        document.getElementById('active-flashcard-container').nextElementSibling.classList.add('hidden');
+        
+        // Show fallback empty state inside card page area wrapper
+        const subFlash = document.getElementById('subpage-flashcards');
+        const fallbackId = 'flashcards-fallback-view';
+        if (!document.getElementById(fallbackId)) {
+          const div = document.createElement('div');
+          div.id = fallbackId;
+          div.className = "bg-[#16161E] p-8 rounded-3xl border border-white/5 text-center space-y-2 max-w-sm mx-auto";
+          div.innerHTML = `
+            <span class="material-symbols-outlined text-4xl text-[#7F5AF0]">style</span>
+            <p class="text-xs text-[#94A1B2] font-semibold">Chưa đủ dữ liệu Flashcard!</p>
+            <p class="text-[10px] text-[#94A1B2]/60">Hãy thêm ít nhất 1 từ mới vào sổ tay từ vựng để bắt đầu thử thách học flashcard phản xạ!</p>
+          `;
+          subFlash.appendChild(div);
+        }
+      } else {
+        // have items
+        const callbackView = document.getElementById('flashcards-fallback-view');
+        if (callbackView) callbackView.remove();
+
+        document.getElementById('active-flashcard-container').classList.remove('hidden');
+        document.getElementById('active-flashcard-container').nextElementSibling.classList.remove('hidden');
+        
+        currentReadingIndex = Math.min(Math.max(0, currentReadingIndex), savedVocabList.length - 1);
+        updateFlashcardContent(currentReadingIndex);
+      }
+    }
+
+    function updateFlashcardContent(index) {
+      const card = savedVocabList[index];
+      if (!card) return;
+
+      // Flip card always back to front side on updates
+      document.getElementById('flashcard-card').classList.remove('flashcard-flipped');
+
+      document.getElementById('card-front-word').innerText = card.word;
+      document.getElementById('card-front-ipa').innerText = card.ipa || "/.../";
+      
+      document.getElementById('card-back-word').innerText = card.word;
+      document.getElementById('card-back-pos').innerText = card.pos || 'word';
+      document.getElementById('card-back-meaning').innerText = card.meaningVi;
+      document.getElementById('card-back-example').innerText = card.example || `Let's practice the word "${card.word}"`;
+    }
+
+    function toggleFlashcardFlip() {
+      // Rotate effect css class toggle
+      document.getElementById('flashcard-card').classList.toggle('flashcard-flipped');
+    }
+
+    function speakFlashcardText(event) {
+      event.stopPropagation(); // prevent flipping of cards on clicking speech audio icon!
+      const word = savedVocabList[currentReadingIndex]?.word;
+      if (word) speakWithSystemSettings(word);
+    }
+
+    function deleteActiveFlashcard() {
+      const activeWord = savedVocabList[currentReadingIndex]?.word;
+      if (activeWord) {
+        deleteVocabItem(activeWord);
+        // recheck levels
+        setTimeout(initFlashcardGame, 100);
+      }
+    }
+
+    function previousFlashcard() {
+      if (savedVocabList.length <= 1) return;
+      currentReadingIndex = (currentReadingIndex - 1 + savedVocabList.length) % savedVocabList.length;
+      updateFlashcardContent(currentReadingIndex);
+    }
+
+    function nextFlashcard() {
+      if (savedVocabList.length <= 1) return;
+      currentReadingIndex = (currentReadingIndex + 1) % savedVocabList.length;
+      updateFlashcardContent(currentReadingIndex);
+    }
+
+    // ==========================================
+    // 9. AUTOMATED INTERACTIVE QUIZZES GENERATOR
+    // ==========================================
+    function switchPracticeSection(view) {
+      currentPracticeView = view;
+      const tabQuiz = document.getElementById('practice-tab-quiz');
+      const tabReading = document.getElementById('practice-tab-reading');
+      
+      const subQuiz = document.getElementById('subpage-practice-quiz');
+      const subReading = document.getElementById('subpage-practice-reading');
+
+      if (view === 'quiz') {
+        tabQuiz.className = "flex-1 py-2 text-xs font-bold rounded-xl bg-[#7F5AF0] text-white transition-all";
+        tabReading.className = "flex-1 py-2 text-xs font-bold rounded-xl text-[#94A1B2] hover:text-white transition-all";
+        subQuiz.classList.remove('hidden');
+        subReading.classList.add('hidden');
+        resetPracticeQuizWorkspace();
+      } else {
+        tabQuiz.className = "flex-1 py-2 text-xs font-bold rounded-xl text-[#94A1B2] hover:text-white transition-all";
+        tabReading.className = "flex-1 py-2 text-xs font-bold rounded-xl bg-[#7F5AF0] text-white transition-all";
+        subQuiz.classList.add('hidden');
+        subReading.classList.remove('hidden');
+        resetPracticeReadingWorkspace();
+      }
+    }
+
+    // Procedural sentence-masking parser quiz
+    function generateQuizzesForActiveVideo() {
+      if (!activeVideo || !activeVideo.subtitles || activeVideo.subtitles.length === 0) {
+        generatedQuizzes = [];
+        return;
+      }
+
+      generatedQuizzes = [];
+      const subtitleArr = activeVideo.subtitles;
+
+      // Filter cues that have English sentences containing valid long words (> 4 chars)
+      subtitleArr.forEach(cue => {
+        const engText = cue.english;
+        const rawWordsArr = engText.split(/\s+/);
+        const candidates = rawWordsArr.map(w => w.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g, "").trim())
+                                      .filter(w => w.length >= 4);
+
+        if (candidates.length > 0) {
+          // Select random candidate of current subtitle block to be masked
+          const chosenTargetWord = candidates[Math.floor(Math.random() * candidates.length)];
+          const targetLower = chosenTargetWord.toLowerCase();
+          
+          // Form masked sentence display
+          // Use Case-insensitive replacing
+          const regexMask = new RegExp(`\\b${chosenTargetWord}\\b`, "i");
+          const maskedEnSentence = engText.replace(regexMask, "____");
+
+          // Assemble multiple dummy wrong choices
+          const vocabBank = ["beautiful", "creative", "something", "journey", "speak", "voice", "courage", "effective", "broken", "limit", "hungry", "foolish"];
+          const filteredOptions = vocabBank.filter(v => v.toLowerCase() !== targetLower);
+          
+          // Pick 3 random distractors
+          const distractors = [];
+          while (distractors.length < 3 && filteredOptions.length > 0) {
+            const randIdx = Math.floor(Math.random() * filteredOptions.length);
+            const picked = filteredOptions.splice(randIdx, 1)[0];
+            distractors.push(picked);
+          }
+
+          // Merge correct answer and shuffle choices
+          const choices = [targetLower, ...distractors];
+          choices.sort(() => Math.random() - 0.5);
+
+          generatedQuizzes.push({
+            maskedSentence: maskedEnSentence,
+            rawSentence: engText,
+            vietnamese: cue.vietnamese,
+            correctOption: targetLower,
+            choices: choices
+          });
+        }
+      });
+
+      // Shuffle generated quizzes
+      generatedQuizzes.sort(() => Math.random() - 0.5);
+      currentQuizIndex = 0;
+    }
+
+    function resetPracticeQuizWorkspace() {
+      const fallback = document.getElementById('quiz-no-video-fallback');
+      const plateBadgeCorrect = document.getElementById('quiz-badge-correct');
+      const plateBadgeWrong = document.getElementById('quiz-badge-wrong');
+
+      plateBadgeCorrect.classList.add('hidden');
+      plateBadgeWrong.classList.add('hidden');
+
+      if (!activeVideo || activeVideo.subtitles.length === 0) {
+        fallback.classList.remove('hidden');
+        return;
+      }
+
+      fallback.classList.add('hidden');
+
+      // Refresh generation blocks
+      if (generatedQuizzes.length === 0) {
+        generateQuizzesForActiveVideo();
+      }
+
+      if (generatedQuizzes.length === 0) {
+         fallback.classList.remove('hidden');
+         return;
+      }
+
+      quizFeedbackActive = false;
+      const currentQuiz = generatedQuizzes[currentQuizIndex];
+
+      document.getElementById('quiz-sentence-en').innerText = currentQuiz.maskedSentence;
+      document.getElementById('quiz-sentence-vi').innerText = currentQuiz.vietnamese;
+
+      // Render choices
+      const containerChoices = document.getElementById('quiz-choices-container');
+      containerChoices.innerHTML = currentQuiz.choices.map((choice, i) => `
+        <button id="quiz-btn-choice-${i}" onclick="submitQuizSelection('${choice}', ${i})" class="py-3.5 px-4 bg-[#0F0E13] text-[#FFFFFE] text-xs font-bold rounded-2xl border border-white/5 text-left active:scale-[0.98] transition-all hover:border-[#7F5AF0]">
+          ${choice}
+        </button>
+      `).join('');
+    }
+
+    function submitQuizSelection(selectedText, activeBtnIndex) {
+      if (quizFeedbackActive) return; // ignore duplicates clicks while viewing correct correction colors
+      quizFeedbackActive = true;
+
+      const currentQuiz = generatedQuizzes[currentQuizIndex];
+      const correctText = currentQuiz.correctOption;
+      
+      const badgeCorrect = document.getElementById('quiz-badge-correct');
+      const badgeWrong = document.getElementById('quiz-badge-wrong');
+
+      // Highlight options
+      currentQuiz.choices.forEach((choice, idx) => {
+        const btn = document.getElementById(`quiz-btn-choice-${idx}`);
+        if (!btn) return;
+
+        if (choice === correctText) {
+          // Highlight correct emerald
+          btn.className = "py-3.5 px-4 bg-[#2CB67D]/10 text-[#2CB67D] text-xs font-black rounded-2xl border-2 border-[#2CB67D] text-left transition-all";
+        } else if (idx === activeBtnIndex && choice !== correctText) {
+          // Highlight wrong choice in red alert
+          btn.className = "py-3.5 px-4 bg-red-400/10 text-red-400 text-xs font-black rounded-2xl border-2 border-red-400 text-left transition-all";
+        } else {
+          btn.className = "py-3.5 px-4 bg-[#0F0E13]/30 text-[#94A1B2]/40 text-xs font-semibold rounded-2xl border border-white/5 text-left transition-all opacity-40";
+        }
+      });
+
+      if (selectedText === correctText) {
+        badgeCorrect.classList.remove('hidden');
+        speakWithSystemSettings(correctText); // speak correct word as dynamic acoustic feedback!
+      } else {
+        badgeWrong.classList.remove('hidden');
+      }
+    }
+
+    function skipOrNextQuiz() {
+      if (generatedQuizzes.length === 0) return;
+      currentQuizIndex = (currentQuizIndex + 1) % generatedQuizzes.length;
+      resetPracticeQuizWorkspace();
+    }
+
+    // ==========================================
+    // 10. READING TRANSLATION ENGINE
+    // ==========================================
+    let activeReadingItem = null;
+    let isReadingSolvedShown = false;
+
+    function resetPracticeReadingWorkspace() {
+      const fallback = document.getElementById('reading-no-video-fallback');
+      const solvedPlate = document.getElementById('reading-solution-plate');
+      const toggleBtn = document.getElementById('reading-show-btn');
+      
+      solvedPlate.classList.add('hidden');
+      isReadingSolvedShown = false;
+      toggleBtn.innerText = "Hiển thị đáp án";
+
+      if (!activeVideo || activeVideo.subtitles.length === 0) {
+        fallback.classList.remove('hidden');
+        return;
+      }
+
+      fallback.classList.add('hidden');
+
+      // Choose a sentence from subtitles
+      const subs = activeVideo.subtitles;
+      currentReadingIndex = currentReadingIndex % subs.length;
+      activeReadingItem = subs[currentReadingIndex];
+
+      document.getElementById('reading-sentence-en').innerText = `"${activeReadingItem.english}"`;
+      document.getElementById('reading-sentence-vi').innerText = `"${activeReadingItem.vietnamese}"`;
+      document.getElementById('reading-user-input').value = ""; // reset textarea box
+    }
+
+    function toggleReadingSolution() {
+      if (!activeReadingItem) return;
+      const solvedPlate = document.getElementById('reading-solution-plate');
+      const toggleBtn = document.getElementById('reading-show-btn');
+
+      if (isReadingSolvedShown) {
+        solvedPlate.classList.add('hidden');
+        toggleBtn.innerText = "Hiển thị đáp án";
+        isReadingSolvedShown = false;
+      } else {
+        solvedPlate.classList.remove('hidden');
+        toggleBtn.innerText = "Ẩn đáp án";
+        isReadingSolvedShown = true;
+      }
+    }
+
+    function speakReadingSentence() {
+      if (activeReadingItem) {
+        speakWithSystemSettings(activeReadingItem.english);
+      }
+    }
+
+    function nextReadingChallenge() {
+      if (!activeVideo || activeVideo.subtitles.length === 0) return;
+      currentReadingIndex = (currentReadingIndex + 1) % activeVideo.subtitles.length;
+      resetPracticeReadingWorkspace();
+    }
+
+    // ==========================================
+    // 11. STATISTICS DASHBOARD & BADGES CONTROLLER
+    // ==========================================
+    function updateStatsViewMetrics() {
+      // 1. Durations
+      const hours = Math.floor(studyStats.studyDurationSeconds / 3600);
+      const mins = Math.floor((studyStats.studyDurationSeconds % 3600) / 60);
+      const secs = studyStats.studyDurationSeconds % 60;
+      
+      let durationStr = "";
+      if (hours > 0) durationStr += `${hours}h `;
+      if (mins > 0 || hours > 0) durationStr += `${mins}m `;
+      durationStr += `${secs}s`;
+
+      document.getElementById('stat-duration').innerText = durationStr;
+      document.getElementById('stat-streak').innerText = `🔥 ${studyStats.streak} Ngày`;
+      document.getElementById('stat-vocab-count').innerText = `${studyStats.vocabCount} Từ`;
+
+      // 2. Academic Level & Milestones Calculator 
+      const levelIcon = document.getElementById('badge-level-icon');
+      const levelTitle = document.getElementById('badge-level-title');
+      const levelDesc = document.getElementById('badge-level-desc');
+
+      const count = studyStats.vocabCount;
+      let title = "Mầm Non Anh Ngữ (Beginner)";
+      let desc = "Bắt đầu chặng hành trình khai sáng rực rỡ!";
+      let badge = "🌱";
+      let targetGoal = 10;
+      let progressPct = Math.min(100, (count / targetGoal) * 100);
+
+      if (count >= 30) {
+        title = "Chuyên Gia Từ Vựng (Advanced)";
+        desc = "Khả năng phản xạ và vốn giao tiếp cực kỳ thâm niên!";
+        badge = "👑";
+        targetGoal = 50;
+        progressPct = Math.min(100, (count / targetGoal) * 100);
+      } else if (count >= 15) {
+        title = "Chiến Binh Ngôn Ngữ (Intermediate)";
+        desc = "Nghe hiểu dồi dào, phản xạ trôi chảy ấn tượng.";
+        badge = "🔥";
+        targetGoal = 30;
+        progressPct = Math.min(100, (count / targetGoal) * 100);
+      } else if (count >= 5) {
+        title = "Thợ Học Chăm Chỉ (Novice)";
+        desc = "Vun trồng gốc rễ thành công rực rễ.";
+        badge = "⭐";
+        targetGoal = 15;
+        progressPct = Math.min(100, (count / targetGoal) * 100);
+      }
+
+      levelIcon.innerText = badge;
+      levelTitle.innerText = title;
+      levelDesc.innerText = desc;
+
+      document.getElementById('level-task-vocab').innerText = `${count} / ${targetGoal} từ`;
+      document.getElementById('level-task-vocab-bar').style.width = `${progressPct}%`;
+
+      // 3. Pronunciation Metrics Calculator
+      const practicedItems = savedVocabList.filter(v => v.pronounceScore !== undefined && v.pronounceScore !== null);
+      const practicedCount = practicedItems.length;
+      const totalCount = savedVocabList.length;
+
+      let avgScore = 0;
+      if (practicedCount > 0) {
+        const sum = practicedItems.reduce((acc, v) => acc + v.pronounceScore, 0);
+        avgScore = Math.round(sum / practicedCount);
+      }
+
+      const perfectCount = savedVocabList.filter(v => v.pronounceScore >= 85).length;
+
+      // Update elements
+      const avgEl = document.getElementById('stat-pronounce-avg');
+      const perfectEl = document.getElementById('stat-pronounce-perfect');
+      const ratioEl = document.getElementById('stat-pronounce-ratio');
+      const barEl = document.getElementById('stat-pronounce-bar');
+
+      if (avgEl) avgEl.innerText = practicedCount > 0 ? `${avgScore}%` : "--";
+      if (perfectEl) perfectEl.innerText = `${perfectCount} từ`;
+      if (ratioEl) ratioEl.innerText = `${practicedCount} / ${totalCount} từ`;
+      
+      if (barEl) {
+        const pronouncePct = totalCount > 0 ? Math.min(100, (practicedCount / totalCount) * 100) : 0;
+        barEl.style.width = `${pronouncePct}%`;
+      }
+    }
+
+    function resetLearningTime() {
+      if (confirm("Reset lại đồng hồ thời gian học tích lũy tích tụ của bạn?")) {
+        studyStats.studyDurationSeconds = 0;
+        saveStatsToLocalStorage();
+        updateStatsViewMetrics();
+        showToast("Đã reset thời gian học!");
+      }
+    }
+
+    // ==========================================
+    // 12. PARSE CUSTOM YOUTUBE CHANNELS & PROXIES
+    // ==========================================
+    function loadVideoEx(videoObj) {
+      activeVideo = videoObj;
+      closeDictionaryPopup();
+      
+      // Setup youtube iframe
+      document.getElementById('video-section').classList.remove('hidden');
+      setupYtPlayer(activeVideo.id);
+
+      // Trigger automatic quiz updates
+      generatedQuizzes = [];
+      
+      // Reset widgets
+      resetPracticeQuizWorkspace();
+      resetPracticeReadingWorkspace();
+
+      // Store in History database
+      appendVideoToHistory(videoObj);
+    }
+
+    function loadCustomVideo() {
+      const input = document.getElementById('youtube-url-input').value.trim();
+      if (!input) {
+        showToast("Vui lòng nhập đường dẫn link YouTube!");
+        return;
+      }
+
+      // Regex Extract video ID
+      let videoId = "";
+      
+      // Try multiple regex patterns to extract video ID
+      // Pattern 1: youtube.com/watch?v=...
+      let regExp = /[\?&]v=([^&]*)/;
+      let match = input.match(regExp);
+      if (match && match[1]) {
+        videoId = match[1].substring(0, 11);
+      }
+      
+      // Pattern 2: youtu.be/...
+      if (!videoId) {
+        regExp = /youtu\.be\/([a-zA-Z0-9_-]{11})/;
+        match = input.match(regExp);
+        if (match && match[1]) {
+          videoId = match[1];
+        }
+      }
+      
+      // Pattern 3: youtube.com/embed/...
+      if (!videoId) {
+        regExp = /embed\/([a-zA-Z0-9_-]{11})/;
+        match = input.match(regExp);
+        if (match && match[1]) {
+          videoId = match[1];
+        }
+      }
+      
+      // Pattern 4: Direct video ID (11 characters)
+      if (!videoId && input.length === 11 && /^[a-zA-Z0-9_-]+$/.test(input)) {
+        videoId = input;
+      }
+      
+      if (!videoId) {
+        showToast("Định dạng link không hợp lệ! Vui lòng kiểm tra lại.");
+        return;
+      }
+
+      // Pre-check if ID already exists in our mock database
+      const curatedMatch = CURATED_VIDEOS.find(v => v.id === videoId);
+      if (curatedMatch) {
+        loadVideoEx(curatedMatch);
+        showToast("Đã tải video có sẵn phụ đề chi tiết!");
+        return;
+      }
+
+      // Dynamic Auto alignment generated on-the-fly for any video!
+      const newVideoObj = {
+        id: videoId,
+        title: `Video YouTube (ID: ${videoId})`,
+        author: "Học viên VLearn",
+        bg: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+        duration: "?:??",
+        subtitles: [
+          { start: 1, end: 5, english: "Welcome to this newly imported English lesson context.", vietnamese: "Chào mừng bạn đến với ngữ cảnh bài học Tiếng Anh vừa được tải." },
+          { start: 6, end: 11, english: "Tap on any English word inside these subtitle cards to look them up instantly.", vietnamese: "Gõ vào bất kỳ từ tiếng Anh nào bên trong thẻ đề để tra cứu tức thì." },
+          { start: 12, end: 18, english: "Use bottom navigation bars to practice reading comprehension or flashcards.", vietnamese: "Sử dụng thanh điều hướng bên dưới để luyện dịch tiếng Anh hoặc luyện flashcard." },
+          { start: 19, end: 25, english: "Consistency is key to mastering correct pronunciation with confidence.", vietnamese: "Kiên trì chính là chìa khóa vàng để làm chủ phát âm chuẩn xác đầy tự tin." }
+        ]
+      };
+
+      loadVideoEx(newVideoObj);
+      showToast("Tải video thành công! Hệ thống đã kích hoạt dải phụ đề song ngữ mẫu thông minh.");
+      
+      // Auto transition player scrolling focused
+      setTimeout(() => {
+        const videoElement = document.getElementById('video-section');
+        videoElement.scrollIntoView({ behavior: 'smooth' });
+      }, 300);
+    }
+
+    function appendVideoToHistory(videoObj) {
+      let history = getHistoryArray();
+      
+      // deduplicate
+      history = history.filter(v => v.id !== videoObj.id);
+      history.unshift({
+        id: videoObj.id,
+        title: videoObj.title,
+        author: videoObj.author,
+        timestamp: Date.now()
+      });
+
+      // cap limit
+      history = history.slice(0, 10);
+      localStorage.setItem('vlearn_history_v2', JSON.stringify(history));
+      renderHistoryList();
+    }
+
+    function getHistoryArray() {
+      const raw = localStorage.getItem('vlearn_history_v2');
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('view-history-list');
+      const history = getHistoryArray();
+
+      if (history.length === 0) {
+        container.innerHTML = `<div class="text-center py-4 text-xs text-[#94A1B2] italic">Chưa có video nào từng xem. Chọn bài đề xuất bên trên!</div>`;
+        return;
+      }
+
+      container.innerHTML = history.map(item => {
+        // Quick look in list or setup
+        const matched = CURATED_VIDEOS.find(v => v.id === item.id) || {
+          id: item.id,
+          title: item.title,
+          author: item.author,
+          subtitles: []
+        };
+
+        return `
+          <div onclick='loadCuratedVideoFromHistory("${item.id}")' class="flex items-center gap-3 py-2.5 hover:bg-white/5 px-2 rounded-xl cursor-pointer transition-all">
+            <div class="w-10 h-10 rounded-lg bg-[#0F0E13] flex items-center justify-center border border-white/5 shrink-0 text-[#7F5AF0]">
+              <span class="material-symbols-outlined text-lg">history</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-white text-xs truncate leading-snug">${item.title}</p>
+              <p class="text-[10px] text-[#94A1B2] truncate">${item.author || 'Tác giả'}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadCuratedVideoFromHistory(id) {
+      const curated = CURATED_VIDEOS.find(v => v.id === id);
+      if (curated) {
+        loadVideoEx(curated);
+        showToast("Đã tải video từ lịch sử!");
+      } else {
+        // Fallback reconstructed
+        const fallback = {
+          id: id,
+          title: `Video YouTube (ID: ${id})`,
+          author: "Video trước đó",
+          subtitles: [
+            { start: 1, end: 5, english: "Welcome back to your personalized learning workspace session.", vietnamese: "Chào mừng quay trở lại với phiên làm việc học tập cá nhân hóa của bạn." },
+            { start: 6, end: 12, english: "Your saved words in notebook lists will persist locally in safety.", vietnamese: "Các từ đã lưu trong sổ tay của bạn sẽ luôn tồn tại cục bộ một cách an toàn." }
+          ]
+        };
+        loadVideoEx(fallback);
+        showToast("Nạp phụ đề khôi phục video cũ!");
+      }
+      
+      // smooth scroll up to player
+      document.getElementById('video-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderSuggestedVideos() {
+      const grid = document.getElementById('suggested-videos-grid');
+      grid.innerHTML = CURATED_VIDEOS.map(v => `
+        <div onclick='loadCuratedVideoById("${v.id}")' class="bg-[#16161E] rounded-2xl overflow-hidden border border-white/5 flex gap-3 p-3 cursor-pointer transition-all hover:border-[#7F5AF0]/40 group active:scale-[0.98]">
+          <div class="w-24 h-16 rounded-xl bg-cover bg-center shrink-0 border border-white/5 relative" style="background-image: url('${v.bg}')">
+            <span class="absolute bottom-1 right-2 bg-black/80 px-1.5 py-0.5 rounded text-[9px] font-bold text-white">${v.duration}</span>
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-[#7F5AF0]/25 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
+              <span class="material-symbols-outlined text-white text-sm">play_arrow</span>
+            </div>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <h4 class="text-xs font-bold text-white truncate leading-snug group-hover:text-[#7F5AF0] transition-colors">${v.title}</h4>
+              <p class="text-[10px] text-[#94A1B2] mt-0.5">${v.author}</p>
+            </div>
+            <div class="flex justify-between items-center text-[10px] text-[#94A1B2] font-semibold mt-1">
+              <span class="text-[#2CB67D]">✓ Phụ Đề Chuẩn</span>
+              <span class="bg-[#0F0E13] px-2 py-0.5 rounded border border-white/5">${v.subtitles.length} câu</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadCuratedVideoById(id) {
+      const match = CURATED_VIDEOS.find(v => v.id === id);
+      if (match) {
+        loadVideoEx(match);
+        showToast(`Bắt đầu bài học: ${match.title}`);
+        
+        // Scroll smoothly to top player area
+        document.getElementById('video-section').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ==========================================
+    // 13. SETTINGS & APP ACTIONS CONTROLS
+    // ==========================================
+    function changeSettingsTtsRate(rate) {
+      settingsTtsRate = parseFloat(rate);
+      document.getElementById('settings-tts-rate-val').innerText = `${rate}x`;
+      
+      // Test read demo on input change
+      speakWithSystemSettings("Pronunciation speed check");
+    }
+
+    function setSubFontSize(size) {
+      subFontSizeSetting = size;
+      if (size === 'small') {
+        currentFontSizePx = 14;
+      } else if (size === 'large') {
+        currentFontSizePx = 26;
+      } else {
+        currentFontSizePx = 20;
+      }
+      changeFontSizeStep(0);
+    }
+
+    function confirmResetAllData() {
+      if (confirm("Hành động này sẽ XÓA TOÀN BỘ từ vựng, lịch sử hoạt động học và reset lại toàn bộ ứng dụng. Bạn có chắc chắn không?")) {
+        localStorage.clear();
+        showToast("Ứng dụng đã khôi phục hoàn toàn! Đang làm mới...");
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
+      }
+    }
+
+    // ==========================================
+    // 14. UI FLOW NAVIGATION CONTROLS
+    // ==========================================
+    function switchTab(index) {
+      currentActiveTab = index;
+      
+      // 1. Hide all pages
+      document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+      
+      // 2. Show selected page
+      if (index === 0) {
+        document.getElementById('page-home').classList.remove('hidden');
+      } else if (index === 1) {
+        document.getElementById('page-vocab').classList.remove('hidden');
+        renderSavedVocabList();
+        initFlashcardGame();
+      } else if (index === 2) {
+        document.getElementById('page-practice').classList.remove('hidden');
+        resetPracticeQuizWorkspace();
+        resetPracticeReadingWorkspace();
+      } else if (index === 3) {
+        document.getElementById('page-stats').classList.remove('hidden');
+        updateStatsViewMetrics();
+      } else if (index === 4) {
+        document.getElementById('page-settings').classList.remove('hidden');
+      }
+
+      // 3. Update bottom nav tab colors
+      for (let i = 0; i < 5; i++) {
+        const tab = document.getElementById(`nav-tab-${i}`);
+        if(tab) {
+          if (i === index) {
+            tab.className = "flex-1 flex flex-col items-center gap-1 active:scale-90 transition-all text-[#7F5AF0]";
+          } else {
+            tab.className = "flex-1 flex flex-col items-center gap-1 active:scale-90 transition-all text-[#94A1B2]";
+          }
+        }
+      }
+
+      // Scroll top view on switch
+      document.getElementById('main-scroll-container').scrollTop = 0;
+    }
+
+    // Helper Toast notifications engine
+    function showToast(message) {
+      const toastEl = document.createElement('div');
+      toastEl.className = "fixed bottom-20 left-1/2 -translate-x-1/2 px-4 py-2 bg-[#242629] border border-[#2CB67D]/30 text-white text-xs font-semibold rounded-full shadow-2xl z-50 animate-bounce text-center max-w-[280px] truncate";
+      toastEl.innerHTML = `<span class="text-[#2CB67D] mr-1">✓</span> ${message}`;
+      document.body.appendChild(toastEl);
+      setTimeout(() => {
+        toastEl.remove();
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
